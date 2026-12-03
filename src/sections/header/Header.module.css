@@ -17,7 +17,7 @@
 }
 
 .nav > ul > li > a {
-  font-family: 'Cinzel Decorative', cursive;
+  font-family: var(--font-cinzel-decorative), cursive;
   font-size: 14px;
   color: var(--primary-color);
   text-decoration: none;

@@ -21,7 +21,7 @@
 }
 .guilds__listItem > p {
   color: var(--primary-color);
-  font-family: 'Cinzel Decorative', cursive;
+  font-family: var(--font-cinzel-decorative), cursive;
   font-weight: 600;
   font-size: 14px;
 }

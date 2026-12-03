@@ -17,7 +17,7 @@
 
 .timeline__years > li {
   color: var(--scroll-title-color);
-  font-family: 'Cinzel Decorative', cursive;
+  font-family: var(--font-cinzel-decorative), cursive;
 }
 
 .timeline__line {

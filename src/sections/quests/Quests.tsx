@@ -1,3 +1,5 @@
+'use client';
+
 import clsx from "clsx";
 import styles from './Quests.module.css';
 import * as Dialog from "@radix-ui/react-dialog";
