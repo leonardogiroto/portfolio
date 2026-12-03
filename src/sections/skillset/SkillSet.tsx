@@ -1,3 +1,5 @@
+'use client';
+
 import clsx from 'clsx';
 import styles from './SkillSet.module.css';
 import { useState } from 'react';

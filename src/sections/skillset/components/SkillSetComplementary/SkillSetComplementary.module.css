@@ -8,7 +8,7 @@
 }
 
 .skills_complementaryList > li {
-  font-family: 'Cinzel Decorative', cursive;
+  font-family: var(--font-cinzel-decorative), cursive;
 }
 
 @media screen and (max-width: 960px) {

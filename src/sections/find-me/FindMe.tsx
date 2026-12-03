@@ -28,7 +28,7 @@ export const FindMe = () => {
           you can also find me in&nbsp;
           <a
             className={styles.findMe__highlight}
-            href="https://www.linkedin.com/in/leonardo-giroto-aa8ba879/"
+            href="https://www.linkedin.com/in/leonardo-giroto/"
             target="_blank"
           >
             LinkedIn
