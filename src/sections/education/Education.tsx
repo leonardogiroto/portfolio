@@ -30,7 +30,7 @@ export const Education = () => {
       </div>
 
       <div className={styles.education__university}>
-        <h4>Computer Engineering</h4>
+        <h3>Computer Engineering</h3>
         <p>
           PUC-RJ (Pontifícia Universidade Católica - RJ)<br />
           <span>january 2012 - july 2017</span>

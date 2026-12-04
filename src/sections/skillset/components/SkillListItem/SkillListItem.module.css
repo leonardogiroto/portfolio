@@ -1,3 +1,8 @@
 .skills__listItem--selected > button {
   box-shadow: 0 0 4px #99774c,0 0 8px #a17e51;
 }
+
+.skills__listItem--selected .skills__listItemIdleIcon,
+li:not(.skills__listItem--selected) .skills__listItemSelectedIcon {
+  display: none;
+}

@@ -38,7 +38,12 @@ export const SkillSet = () => {
 
   return (
     <section id="SkillSet" aria-labelledby="skillset-heading" className={clsx("container", styles.skills)}>
-      <h3 id="skillset-heading">Character Skillset</h3>
+      <h2 id="skillset-heading" className="sectionTitle">
+        <span className="sectionTitle__text">
+          Character Skillset{' '}
+          <span className="sectionTitle__label">Skills</span>
+        </span>
+      </h2>
 
       <SkilLSetIntro />
 
@@ -55,7 +60,7 @@ export const SkillSet = () => {
               ariaControls="AI_Skill"
               isSelected={selectedAISkill === AI_SKILLS.AI_FIRST_DEVELOPMENT}
               title="AI-First Development"
-              iconSrc="assets/icons/flag"
+              iconSrc="/assets/icons/flag"
               onSkillClick={() => setSelectedAISkill(AI_SKILLS.AI_FIRST_DEVELOPMENT)}
             />
 
@@ -63,7 +68,7 @@ export const SkillSet = () => {
               ariaControls="AI_Skill"
               isSelected={selectedAISkill === AI_SKILLS.AI_AGENTS}
               title="AI Agents"
-              iconSrc="assets/icons/egg"
+              iconSrc="/assets/icons/egg"
               onSkillClick={() => setSelectedAISkill(AI_SKILLS.AI_AGENTS)}
             />
 
@@ -71,7 +76,7 @@ export const SkillSet = () => {
               ariaControls="AI_Skill"
               isSelected={selectedAISkill === AI_SKILLS.CONTEXT_ENGINEERING}
               title="Context Engineering"
-              iconSrc="assets/icons/feathers"
+              iconSrc="/assets/icons/feathers"
               onSkillClick={() => setSelectedAISkill(AI_SKILLS.CONTEXT_ENGINEERING)}
             />
 
@@ -79,7 +84,7 @@ export const SkillSet = () => {
               ariaControls="AI_Skill"
               isSelected={selectedAISkill === AI_SKILLS.SKILLS_AND_SUB_AGENTS}
               title="Skills & Sub Agents"
-              iconSrc="assets/icons/plus"
+              iconSrc="/assets/icons/plus"
               onSkillClick={() => setSelectedAISkill(AI_SKILLS.SKILLS_AND_SUB_AGENTS)}
             />
           </ul>
@@ -98,7 +103,7 @@ export const SkillSet = () => {
         <div id="AI_Skill" className={styles.skills_description}>
           <SkillDescription
             isSelected={selectedAISkill !== AI_SKILLS.AI_FIRST_DEVELOPMENT}
-            iconSrc="assets/icons/flag.png"
+            iconSrc="/assets/icons/flag.png"
             title="AI-First Development"
           >
             <p>Uses AI across the whole delivery cycle: scoping, coding, review, testing and documentation, with MCP-connected tools and strict quality standards.</p>
@@ -107,7 +112,7 @@ export const SkillSet = () => {
 
           <SkillDescription
             isSelected={selectedAISkill !== AI_SKILLS.AI_AGENTS}
-            iconSrc="assets/icons/egg.png"
+            iconSrc="/assets/icons/egg.png"
             title="AI Agents"
           >
             <p>Builds agentic AI workflows that gather context, validate and act, with humans in the loop where it matters.</p>
@@ -116,7 +121,7 @@ export const SkillSet = () => {
 
           <SkillDescription
             isSelected={selectedAISkill !== AI_SKILLS.CONTEXT_ENGINEERING}
-            iconSrc="assets/icons/feathers.png"
+            iconSrc="/assets/icons/feathers.png"
             title="Context Engineering"
           >
             <p>Gives AI the right context to produce accurate and consistent results, combining retrieval-augmented generation (RAG), prompt design and structured inputs.</p>
@@ -124,7 +129,7 @@ export const SkillSet = () => {
 
           <SkillDescription
             isSelected={selectedAISkill !== AI_SKILLS.SKILLS_AND_SUB_AGENTS}
-            iconSrc="assets/icons/plus.png"
+            iconSrc="/assets/icons/plus.png"
             title="Skills & Sub Agents"
           >
             <p>Builds reusable Skills and Sub Agents that teams across the company share and use in their projects, helping teams move from ad-hoc prompting to repeatable AI-assisted workflows.</p>
@@ -145,7 +150,7 @@ export const SkillSet = () => {
               ariaControls="Frontend_Skill"
               isSelected={selectedFrontendSkill === FRONTEND_SKILLS.INTERFACE_BUILD}
               title="Building Interfaces"
-              iconSrc="assets/icons/diamond"
+              iconSrc="/assets/icons/diamond"
               onSkillClick={() => setSelectedFrontendSkill(FRONTEND_SKILLS.INTERFACE_BUILD)}
             />
 
@@ -153,7 +158,7 @@ export const SkillSet = () => {
               ariaControls="Frontend_Skill"
               isSelected={selectedFrontendSkill === FRONTEND_SKILLS.MOBILE_APPS}
               title="Mobile Apps"
-              iconSrc="assets/icons/dialog"
+              iconSrc="/assets/icons/dialog"
               onSkillClick={() => setSelectedFrontendSkill(FRONTEND_SKILLS.MOBILE_APPS)}
             />
 
@@ -161,7 +166,7 @@ export const SkillSet = () => {
               ariaControls="Frontend_Skill"
               isSelected={selectedFrontendSkill === FRONTEND_SKILLS.DESIGN_SYSTEM}
               title="Design Systems"
-              iconSrc="assets/icons/book"
+              iconSrc="/assets/icons/book"
               onSkillClick={() => setSelectedFrontendSkill(FRONTEND_SKILLS.DESIGN_SYSTEM)}
             />
 
@@ -169,7 +174,7 @@ export const SkillSet = () => {
               ariaControls="Frontend_Skill"
               isSelected={selectedFrontendSkill === FRONTEND_SKILLS.WEB_PERFORMANCE}
               title="Web Performance & SEO"
-              iconSrc="assets/icons/core"
+              iconSrc="/assets/icons/core"
               onSkillClick={() => setSelectedFrontendSkill(FRONTEND_SKILLS.WEB_PERFORMANCE)}
             />
           </ul>
@@ -188,7 +193,7 @@ export const SkillSet = () => {
         <div id="Frontend_Skill" className={styles.skills_description}>
           <SkillDescription
             isSelected={selectedFrontendSkill !== FRONTEND_SKILLS.INTERFACE_BUILD}
-            iconSrc="assets/icons/diamond.png"
+            iconSrc="/assets/icons/diamond.png"
             title="Building Interfaces"
           >
             <p>Creates interfaces with great user experiences, to achieve business goals and impress final users.</p>
@@ -197,7 +202,7 @@ export const SkillSet = () => {
 
           <SkillDescription
             isSelected={selectedFrontendSkill !== FRONTEND_SKILLS.MOBILE_APPS}
-            iconSrc="assets/icons/dialog.png"
+            iconSrc="/assets/icons/dialog.png"
             title="Mobile Apps"
           >
             <p>Builds robust cross-platform iOS and Android apps with React Native and Expo, from custom in-app messaging to secure Keycloak authentication.</p>
@@ -206,7 +211,7 @@ export const SkillSet = () => {
 
           <SkillDescription
             isSelected={selectedFrontendSkill !== FRONTEND_SKILLS.DESIGN_SYSTEM}
-            iconSrc="assets/icons/book.png"
+            iconSrc="/assets/icons/book.png"
             title="Design Systems"
           >
             <p>Uses Design Systems to build accessible<br />and consistent interfaces more efficiently.</p>
@@ -215,7 +220,7 @@ export const SkillSet = () => {
 
           <SkillDescription
             isSelected={selectedFrontendSkill !== FRONTEND_SKILLS.WEB_PERFORMANCE}
-            iconSrc="assets/icons/core.png"
+            iconSrc="/assets/icons/core.png"
             title="Web Performance & SEO"
           >
             <p>Builds performant Frontends with solid SEO and Web Vitals, ready to be found by search engines and AI assistants alike.</p>
@@ -237,7 +242,7 @@ export const SkillSet = () => {
               ariaControls="Backend_Skill"
               isSelected={selectedBackendSkill === BACKEND_SKILLS.APIS_BUILD}
               title="APIs & Services"
-              iconSrc="assets/icons/map"
+              iconSrc="/assets/icons/map"
               onSkillClick={() => setSelectedBackendSkill(BACKEND_SKILLS.APIS_BUILD)}
             />
 
@@ -245,7 +250,7 @@ export const SkillSet = () => {
               ariaControls="Backend_Skill"
               isSelected={selectedBackendSkill === BACKEND_SKILLS.DATABASES}
               title="Databases"
-              iconSrc="assets/icons/egg"
+              iconSrc="/assets/icons/egg"
               onSkillClick={() => setSelectedBackendSkill(BACKEND_SKILLS.DATABASES)}
             />
 
@@ -253,7 +258,7 @@ export const SkillSet = () => {
               ariaControls="Backend_Skill"
               isSelected={selectedBackendSkill === BACKEND_SKILLS.DATA_MIGRATIONS}
               title="Data Migrations"
-              iconSrc="assets/icons/portal"
+              iconSrc="/assets/icons/portal"
               onSkillClick={() => setSelectedBackendSkill(BACKEND_SKILLS.DATA_MIGRATIONS)}
             />
 
@@ -261,7 +266,7 @@ export const SkillSet = () => {
               ariaControls="Backend_Skill"
               isSelected={selectedBackendSkill === BACKEND_SKILLS.SYSTEM_ARCHITECTURE}
               title="System Architecture"
-              iconSrc="assets/icons/balance"
+              iconSrc="/assets/icons/balance"
               onSkillClick={() => setSelectedBackendSkill(BACKEND_SKILLS.SYSTEM_ARCHITECTURE)}
             />
           </ul>
@@ -280,7 +285,7 @@ export const SkillSet = () => {
         <div id="Backend_Skill" className={styles.skills_description}>
           <SkillDescription
             isSelected={selectedBackendSkill !== BACKEND_SKILLS.APIS_BUILD}
-            iconSrc="assets/icons/map.png"
+            iconSrc="/assets/icons/map.png"
             title="APIs & Services"
           >
             <p>Builds APIs and services with Node.js and NestJS, including services that integrate LLMs and expose tools for AI agents.</p>
@@ -289,7 +294,7 @@ export const SkillSet = () => {
 
           <SkillDescription
             isSelected={selectedBackendSkill !== BACKEND_SKILLS.DATABASES}
-            iconSrc="assets/icons/egg.png"
+            iconSrc="/assets/icons/egg.png"
             title="Databases"
           >
             <p>Designs data models that serve both products and AI, from relational schemas to vector databases for RAG.</p>
@@ -298,7 +303,7 @@ export const SkillSet = () => {
 
           <SkillDescription
             isSelected={selectedBackendSkill !== BACKEND_SKILLS.DATA_MIGRATIONS}
-            iconSrc="assets/icons/portal.png"
+            iconSrc="/assets/icons/portal.png"
             title="Data Migrations"
           >
             <p>Moves production data from legacy systems to new ones, minimizing stakeholder impact and ensuring no data loss.</p>
@@ -307,7 +312,7 @@ export const SkillSet = () => {
 
           <SkillDescription
             isSelected={selectedBackendSkill !== BACKEND_SKILLS.SYSTEM_ARCHITECTURE}
-            iconSrc="assets/icons/balance.png"
+            iconSrc="/assets/icons/balance.png"
             title="System Architecture"
           >
             <p>Helps shape backend architecture, choosing between modular monoliths, microservices and serverless to fit the problem.</p>

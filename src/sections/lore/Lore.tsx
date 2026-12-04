@@ -9,7 +9,12 @@ export const Lore = () => {
       <div className={clsx(styles.lore__scrollBorder, styles.lore__topScroll)} />
 
       <div className={clsx('container', styles.lore__wrapper)}>
-        <h3 id="lore-heading" className={styles.lore__title}>Lore</h3>
+        <h2 id="lore-heading" className={clsx('sectionTitle', styles.lore__title)}>
+          <span className="sectionTitle__text">
+            Lore{' '}
+            <span className="sectionTitle__label">Professional Experience</span>
+          </span>
+        </h2>
 
         <p className={styles.lore__intro}>
           Our hero&apos;s story as a software sage began in 2012, while still at engineering university, and every challenge since has only deepened his love for software engineering.

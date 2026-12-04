@@ -35,15 +35,48 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-cinzel-decorative), cursive;
 }
 
-h1, h5 {
+h1 {
   color: var(--primary-color);
 }
 
-h3 {
+/* Heading levels follow the page outline (h1 name, h2 sections, h3
+   sub-sections, h4 details); sizes are set explicitly so the look doesn't
+   depend on the level. :where() keeps these as weak as a plain h2 selector,
+   so section styles can still override them. */
+h2:where(.sectionTitle) {
   color: var(--primary-color);
   display: flex;
   justify-content: center;
   align-items: center;
+  font-size: 1.17em;
+}
+
+/* Themed title plus a plain-language label under it ("Lore" + "Professional
+   Experience"): both are part of the heading, so search engines and AI
+   assistants know what each section is about. */
+.sectionTitle__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sectionTitle__label {
+  margin-top: 2px;
+  font-family: var(--font-roboto-condensed), sans-serif;
+  font-size: 0.7em;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--secondary-color);
+}
+
+h3 {
+  font-size: 1em;
+}
+
+h4 {
+  font-size: 0.83em;
 }
 
 p {

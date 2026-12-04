@@ -10,7 +10,7 @@ export const SkillSetRole = (props: PropsWithChildren<SkillSetRoleProps>) => {
 
   return (
     <>
-      <h4>{title}</h4>
+      <h3>{title}</h3>
 
       <p className={styles.skills__roleIntro}>
         {children}

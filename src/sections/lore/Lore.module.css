@@ -11,6 +11,11 @@
   color: var(--scroll-title-color);
 }
 
+/* The section label sits on parchment here, not on the dark background */
+.lore__title :global(.sectionTitle__label) {
+  color: var(--scroll-text-color);
+}
+
 .lore__title, .lore__intro {
   text-align: center;
 }

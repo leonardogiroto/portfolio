@@ -4,17 +4,17 @@ import styles from './FindMe.module.css';
 export const FindMe = () => {
   return (
     <section id="FindMe" aria-labelledby="find-me-heading" className={clsx('container', styles.findMe)}>
-      <h3 id="find-me-heading">
-        <img className="icon" src="/assets/icons/letter.png" alt="" width="50" height="50" />
+      <h2 id="find-me-heading" className="sectionTitle">
+        <img fetchPriority="low" className="icon" src="/assets/icons/letter.png" alt="" width="50" height="50" />
         How to Find Me
-      </h3>
+      </h2>
 
       <div className={styles.findMe__content}>
         <img
           className={styles.findMe__profilePicture}
           alt="Leo selfie, smiling next to a waterfall, surrounded by rocks, flowers and a clear sky"
           src="/assets/images/ProfilePicture.jpg"
-          loading="lazy"
+          fetchPriority="low"
           width="180"
           height="180"
         />

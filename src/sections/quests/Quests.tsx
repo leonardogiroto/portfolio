@@ -69,7 +69,7 @@ const QuestScroll = (props: QuestScrollProps) => {
   return (
     <Dialog.Trigger asChild>
       <button onClick={onClick}>
-        <img src="assets/icons/scroll.png" className="icon" alt="" width="80" height="80" />
+        <img fetchPriority="low" src="/assets/icons/scroll.png" className="icon" alt="" width="80" height="80" />
         {title}
       </button>
     </Dialog.Trigger>
@@ -99,7 +99,12 @@ export const Quests = () => {
 
   return (
     <section id="Quests" aria-labelledby="quests-heading" className={clsx("container", styles.quests)}>
-      <h3 id="quests-heading">Quests</h3>
+      <h2 id="quests-heading" className="sectionTitle">
+        <span className="sectionTitle__text">
+          Quests{' '}
+          <span className="sectionTitle__label">Projects</span>
+        </span>
+      </h2>
 
       <p>
         Our hero has been a part of great adventures; from the simplest to the harshest, he proudly displays it here! 
@@ -195,7 +200,7 @@ export const Quests = () => {
       <div hidden>
         {Object.entries(QUESTS_MAP).map(([title, content]) => (
           <article key={title}>
-            <h4>{title}</h4>
+            <h3>{title}</h3>
             <div>{content}</div>
           </article>
         ))}

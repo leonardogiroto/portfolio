@@ -13,6 +13,8 @@
 .findMe__profilePicture {
   width: 180px;
   border-radius: 50%;
+  /* The photo isn't exactly square: crop it instead of squashing it. */
+  object-fit: cover;
 }
 
 .findMe__highlight {

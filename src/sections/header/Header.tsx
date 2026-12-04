@@ -6,10 +6,11 @@ export const Header = () => {
       <h1>
         Leonardo&nbsp;
         <br className="showSm" />
-        Giroto
+        Giroto{' '}
+        <span className={styles.cta__role}>Staff Software Engineer &amp;&nbsp;Tech&nbsp;Lead</span>
       </h1>
       <p>an ambitious hero whose goal is to change the world, for everyone</p>
-      <img alt="" src="/assets/images/TopDivider.png" width="100%" height="auto" />
+      <img alt="" src="/assets/images/TopDivider.png" width="1331" height="18" />
     </header>
   );
 };

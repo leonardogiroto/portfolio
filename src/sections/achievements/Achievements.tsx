@@ -5,10 +5,10 @@ import { Education } from '../education/Education';
 export const Achievements = () => {
   return (
     <section id="Achievements" aria-labelledby="achievements-heading" className={clsx(styles.achievements, "container")}>
-      <h3 id="achievements-heading">
-        <img src="assets/icons/trophy.png" className="icon"  alt="" width="50" height="50" />
+      <h2 id="achievements-heading" className="sectionTitle">
+        <img fetchPriority="low" src="/assets/icons/trophy.png" className="icon" alt="" width="50" height="50" />
         Achievements
-      </h3>
+      </h2>
 
       <p className={styles.achievements__intro}>
         Achievements unlocked along our hero&apos;s journey.
@@ -16,7 +16,7 @@ export const Achievements = () => {
 
       <Education />
 
-      <h4>Volunteer Work</h4>
+      <h3>Volunteer Work</h3>
 
       <dl className={styles.achievements__list}>
         <dt>Engineering Mentoring | July 2019 - Present</dt>

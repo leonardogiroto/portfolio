@@ -2,17 +2,18 @@
   padding-top: 100px;
 }
 
-.skills > h3 {
+.skills > h2 {
   margin-bottom: 20px;
 }
 
-.skills h4 {
+.skills h3 {
   color: var(--primary-color);
   margin: 16px 0;
   text-align: center;
 }
 
-.skills h5 {
+.skills h4 {
+  color: var(--primary-color);
   display: flex;
   align-items: center;
   gap: 4px;

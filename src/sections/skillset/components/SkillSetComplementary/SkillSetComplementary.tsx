@@ -3,7 +3,7 @@ import styles from './SkillSetComplementary.module.css';
 export const SkillSetComplementary = () => {
   return (
     <>
-      <h4>Complementary Roles</h4>
+      <h3>Complementary Roles</h3>
 
       <ul className={styles.skills_complementaryList}>
         <li>Requirements Engineering</li>

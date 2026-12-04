@@ -85,8 +85,19 @@ const person = {
   sameAs: ['https://www.linkedin.com/in/leonardo-giroto/'],
 };
 
-const profilePageJsonLd = {
-  '@context': 'https://schema.org',
+// The site itself: Google uses its name as the site name shown in search
+// results, instead of the bare domain.
+const website = {
+  '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
+  url: SITE_URL,
+  name: 'Leonardo Giroto',
+  alternateName: 'Leo Giroto',
+  inLanguage: 'en',
+  publisher: { '@id': person['@id'] },
+};
+
+const profilePage = {
   '@type': 'ProfilePage',
   '@id': `${SITE_URL}/#profile`,
   url: SITE_URL,
@@ -94,7 +105,13 @@ const profilePageJsonLd = {
   description: SITE_DESCRIPTION,
   inLanguage: 'en',
   dateModified: SITE_LAST_MODIFIED,
+  isPartOf: { '@id': website['@id'] },
   mainEntity: person,
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [profilePage, website],
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
@@ -104,7 +121,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(profilePageJsonLd).replace(/</g, '\\u003c'),
+            __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
           }}
         />
         {children}

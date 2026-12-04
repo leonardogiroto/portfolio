@@ -12,7 +12,7 @@ export const LoreExperience = (props: PropsWithChildren<LoreExperienceProps>) =>
 
   return (
     <div className={clsx(styles.position, className)}>
-      <h4 className={styles.position__title}>{title}</h4>
+      <h3 className={styles.position__title}>{title}</h3>
 
       <p className={styles.position__text}>
         {children}
