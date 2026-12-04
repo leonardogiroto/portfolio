@@ -1,6 +1,6 @@
 // Site-wide constants shared by the metadata, JSON-LD, sitemap, robots and
 // Open Graph image.
-export const SITE_URL = 'https://leothedev.me';
+export const SITE_URL = 'https://www.leothedev.com';
 
 export const SITE_TITLE = 'Leonardo Giroto | Staff Software Engineer';
 

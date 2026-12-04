@@ -84,7 +84,7 @@ export default function Image() {
             I work AI-first, from building RAG and agentic systems to embedding AI into how teams document, build and ship software, without trading quality for speed.
           </div>
           <div style={{ fontSize: 28, fontWeight: 700, color: '#8b0000', marginTop: 22 }}>
-            leothedev.me
+            leothedev.com
           </div>
         </div>
 

@@ -2,7 +2,7 @@
 
 > Staff Software Engineer and Tech Lead based in São Paulo, Brazil, with 12+ years of full-stack experience and a frontend specialty. Works AI-first, from building RAG and agentic systems to embedding AI into how teams document, build and ship software, without trading quality for speed.
 
-This is the personal portfolio of Leonardo Soares Giroto ("Leo"), written as a fantasy RPG character sheet: "Character Skillset" is skills, "Lore" is professional experience, "Quests" are projects, "Achievements" are education and volunteer work, and "Guilds" are personal interests. Everything is on a single page at https://leothedev.me.
+This is the personal portfolio of Leonardo Soares Giroto ("Leo"), written as a fantasy RPG character sheet: "Character Skillset" is skills, "Lore" is professional experience, "Quests" are projects, "Achievements" are education and volunteer work, and "Guilds" are personal interests. Everything is on a single page at https://www.leothedev.com.
 
 ## Character Skillset
 
@@ -77,6 +77,6 @@ Gamer, traveller, LGBT+ pride, animal protection, nature lover, hobbyist cosplay
 
 ## Links
 
-- [Portfolio](https://leothedev.me)
+- [Portfolio](https://www.leothedev.com)
 - [LinkedIn](https://www.linkedin.com/in/leonardo-giroto/)
 - [Email](mailto:leonardo.giroto@gmail.com)

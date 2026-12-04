@@ -6,4 +6,4 @@ I have also ensured that it has excelente SEO, web performance and an accessible
 Stack: NextJS SPA / React & Typescript
 
 Check it out!  
-[leothedev.me](https://leothedev.me)
+[leothedev.com](https://www.leothedev.com)
