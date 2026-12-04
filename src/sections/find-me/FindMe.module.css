@@ -17,6 +17,11 @@
   object-fit: cover;
 }
 
+/* A blank line between paragraphs */
+.findMe__text > p + p {
+  margin-top: 1lh;
+}
+
 .findMe__highlight {
   color: var(--primary-color);
 }

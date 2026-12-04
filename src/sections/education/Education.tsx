@@ -3,31 +3,34 @@ import styles from './Education.module.css';
 export const Education = () => {
   return (
     <div id="Education" className={styles.education}>
-      <div className={styles.education__dialects}>
-        <div className={styles.education__dialect}>
-          <span className={styles.education__dialectAbbreviation}>
+      {/* The badges make the topic obvious on screen; screen readers get the heading */}
+      <h3 className="visuallyHidden">Languages</h3>
+
+      <ul role="list" className={styles.education__dialects}>
+        <li className={styles.education__dialect}>
+          <span className={styles.education__dialectAbbreviation} aria-hidden="true">
             PT
           </span>
           <p>Portuguese</p>
           <p>NATIVE</p>
-        </div>
+        </li>
 
-        <div className={styles.education__dialect}>
-          <span className={styles.education__dialectAbbreviation}>
+        <li className={styles.education__dialect}>
+          <span className={styles.education__dialectAbbreviation} aria-hidden="true">
             EN
           </span>
           <p>English</p>
           <p>FLUENT - C2</p>
-        </div>
+        </li>
 
-        <div className={styles.education__dialect}>
-          <span className={styles.education__dialectAbbreviation}>
+        <li className={styles.education__dialect}>
+          <span className={styles.education__dialectAbbreviation} aria-hidden="true">
             ES
           </span>
           <p>Spanish</p>
           <p>VANTAGE - B2</p>
-        </div>
-      </div>
+        </li>
+      </ul>
 
       <div className={styles.education__university}>
         <h3>Computer Engineering</h3>

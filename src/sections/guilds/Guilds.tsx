@@ -12,7 +12,7 @@ export const Guilds = () => {
         Some of the causes in our hero&apos;s life during his journey.
       </p>
 
-      <ul className={styles.guilds__list}>
+      <ul role="list" className={styles.guilds__list}>
         <li className={styles.guilds__listItem}>
           <img fetchPriority="low" src="/assets/icons/war.png" className="icon" alt="" width="50" height="50" />
           <p>Gamer</p>

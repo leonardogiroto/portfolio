@@ -3,7 +3,8 @@ import styles from './LoreTimeline.module.css';
 
 export const LoreTimeline = () => {
   return (
-    <div className={styles.timeline}>
+    // Decorative: the years aren't tied to the roles next to them
+    <div className={styles.timeline} aria-hidden="true">
       <ol className={styles.timeline__years}>
         <li>2026</li>
         <li>2025</li>

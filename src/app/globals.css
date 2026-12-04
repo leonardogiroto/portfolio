@@ -84,6 +84,8 @@ p {
   color: var(--secondary-color);
 }
 
+/* Safari stops exposing lists without bullets as lists to VoiceOver: lists
+   that should still be announced as lists get an explicit role="list". */
 ul {
   list-style: none;
   padding: 0;
@@ -100,6 +102,15 @@ button {
   background: none;
   outline: none;
   cursor: pointer;
+}
+
+/* Buttons show keyboard focus with a glow (box-shadow), which forced colors
+   modes like Windows High Contrast remove: give them a real outline there. */
+@media (forced-colors: active) {
+  button:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
 }
 
 ::-moz-selection {
@@ -133,6 +144,19 @@ button {
   height: 1px;
   width: 100%;
   max-width: 50vw;
+}
+
+/* Read by screen readers, never shown on screen */
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .icon {

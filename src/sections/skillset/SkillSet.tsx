@@ -2,7 +2,7 @@
 
 import clsx from 'clsx';
 import styles from './SkillSet.module.css';
-import { useState } from 'react';
+import { KeyboardEvent, useState } from 'react';
 import { SkilLSetIntro } from './components/SkillSetIntro/SkillSetIntro';
 import { SkillSetComplementary } from './components/SkillSetComplementary/SkillSetComplementary';
 import { SkillSetRole } from './components/SkillSetRole/SkillSetRole';
@@ -31,6 +31,30 @@ enum BACKEND_SKILLS {
   SYSTEM_ARCHITECTURE,
 }
 
+// Each skill group is a tablist (WAI-ARIA tabs pattern): the arrow keys, Home
+// and End move focus between its tabs and select the focused one, like a click.
+const onSkillTabsKeyDown = (event: KeyboardEvent<HTMLUListElement>) => {
+  const tabs = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+  const current = tabs.indexOf(event.target as HTMLButtonElement);
+  if (current === -1)
+    return;
+
+  const last = tabs.length - 1;
+  const nextByKey: Record<string, number> = {
+    ArrowRight: current === last ? 0 : current + 1,
+    ArrowLeft: current === 0 ? last : current - 1,
+    Home: 0,
+    End: last,
+  };
+  const next = nextByKey[event.key];
+  if (next === undefined)
+    return;
+
+  event.preventDefault();
+  tabs[next].focus();
+  tabs[next].click();
+};
+
 export const SkillSet = () => {
   const [selectedAISkill, setSelectedAISkill] = useState<AI_SKILLS>(AI_SKILLS.AI_FIRST_DEVELOPMENT);
   const [selectedFrontendSkill, setSelectedFrontendSkill] = useState<FRONTEND_SKILLS>(FRONTEND_SKILLS.INTERFACE_BUILD);
@@ -49,15 +73,19 @@ export const SkillSet = () => {
 
       <div className="divider" />
 
-      <SkillSetRole title="Specialization: AI-First Engineer">
+      <SkillSetRole id="skills-ai-heading" title="Specialization: AI-First Engineer">
         In his recent quests at Able, AI stopped being a side quest<br />and became how our hero works.
       </SkillSetRole>
 
       <div className={styles.skills__selection}>
         <div>
-          <ul className={styles.skills__list}>
+          <ul
+            role="tablist"
+            aria-labelledby="skills-ai-heading"
+            className={styles.skills__list}
+            onKeyDown={onSkillTabsKeyDown}
+          >
             <SkillListItem
-              ariaControls="AI_Skill"
               isSelected={selectedAISkill === AI_SKILLS.AI_FIRST_DEVELOPMENT}
               title="AI-First Development"
               iconSrc="/assets/icons/flag"
@@ -65,7 +93,6 @@ export const SkillSet = () => {
             />
 
             <SkillListItem
-              ariaControls="AI_Skill"
               isSelected={selectedAISkill === AI_SKILLS.AI_AGENTS}
               title="AI Agents"
               iconSrc="/assets/icons/egg"
@@ -73,7 +100,6 @@ export const SkillSet = () => {
             />
 
             <SkillListItem
-              ariaControls="AI_Skill"
               isSelected={selectedAISkill === AI_SKILLS.CONTEXT_ENGINEERING}
               title="Context Engineering"
               iconSrc="/assets/icons/feathers"
@@ -81,7 +107,6 @@ export const SkillSet = () => {
             />
 
             <SkillListItem
-              ariaControls="AI_Skill"
               isSelected={selectedAISkill === AI_SKILLS.SKILLS_AND_SUB_AGENTS}
               title="Skills & Sub Agents"
               iconSrc="/assets/icons/plus"
@@ -139,15 +164,19 @@ export const SkillSet = () => {
 
       <div className="divider" />
 
-      <SkillSetRole title="Primary Role: Frontend Engineer">
+      <SkillSetRole id="skills-frontend-heading" title="Primary Role: Frontend Engineer">
         These skills are where our hero excels<br />and has focused his efforts over the years.
       </SkillSetRole>
 
       <div className={styles.skills__selection}>
         <div>
-          <ul className={styles.skills__list}>
+          <ul
+            role="tablist"
+            aria-labelledby="skills-frontend-heading"
+            className={styles.skills__list}
+            onKeyDown={onSkillTabsKeyDown}
+          >
             <SkillListItem
-              ariaControls="Frontend_Skill"
               isSelected={selectedFrontendSkill === FRONTEND_SKILLS.INTERFACE_BUILD}
               title="Building Interfaces"
               iconSrc="/assets/icons/diamond"
@@ -155,7 +184,6 @@ export const SkillSet = () => {
             />
 
             <SkillListItem
-              ariaControls="Frontend_Skill"
               isSelected={selectedFrontendSkill === FRONTEND_SKILLS.MOBILE_APPS}
               title="Mobile Apps"
               iconSrc="/assets/icons/dialog"
@@ -163,7 +191,6 @@ export const SkillSet = () => {
             />
 
             <SkillListItem
-              ariaControls="Frontend_Skill"
               isSelected={selectedFrontendSkill === FRONTEND_SKILLS.DESIGN_SYSTEM}
               title="Design Systems"
               iconSrc="/assets/icons/book"
@@ -171,7 +198,6 @@ export const SkillSet = () => {
             />
 
             <SkillListItem
-              ariaControls="Frontend_Skill"
               isSelected={selectedFrontendSkill === FRONTEND_SKILLS.WEB_PERFORMANCE}
               title="Web Performance & SEO"
               iconSrc="/assets/icons/core"
@@ -231,15 +257,19 @@ export const SkillSet = () => {
 
       <div className="divider" />
 
-      <SkillSetRole title="Secondary Role: Backend Engineer">
+      <SkillSetRole id="skills-backend-heading" title="Secondary Role: Backend Engineer">
         A great sage knows his way around and<br />has the broad knowledge to face any challenge.
       </SkillSetRole>
 
       <div className={styles.skills__selection}>
         <div>
-          <ul className={styles.skills__list}>
+          <ul
+            role="tablist"
+            aria-labelledby="skills-backend-heading"
+            className={styles.skills__list}
+            onKeyDown={onSkillTabsKeyDown}
+          >
             <SkillListItem
-              ariaControls="Backend_Skill"
               isSelected={selectedBackendSkill === BACKEND_SKILLS.APIS_BUILD}
               title="APIs & Services"
               iconSrc="/assets/icons/map"
@@ -247,7 +277,6 @@ export const SkillSet = () => {
             />
 
             <SkillListItem
-              ariaControls="Backend_Skill"
               isSelected={selectedBackendSkill === BACKEND_SKILLS.DATABASES}
               title="Databases"
               iconSrc="/assets/icons/egg"
@@ -255,7 +284,6 @@ export const SkillSet = () => {
             />
 
             <SkillListItem
-              ariaControls="Backend_Skill"
               isSelected={selectedBackendSkill === BACKEND_SKILLS.DATA_MIGRATIONS}
               title="Data Migrations"
               iconSrc="/assets/icons/portal"
@@ -263,7 +291,6 @@ export const SkillSet = () => {
             />
 
             <SkillListItem
-              ariaControls="Backend_Skill"
               isSelected={selectedBackendSkill === BACKEND_SKILLS.SYSTEM_ARCHITECTURE}
               title="System Architecture"
               iconSrc="/assets/icons/balance"

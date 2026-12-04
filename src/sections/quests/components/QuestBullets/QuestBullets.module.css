@@ -12,6 +12,9 @@
 
 .questBullets > li::before {
   content: '●';
+  /* Same bullet, without screen readers reading "black circle" before each
+     item (browsers that don't support the alt text keep the line above) */
+  content: '●' / '';
   position: absolute;
   left: 0;
 }

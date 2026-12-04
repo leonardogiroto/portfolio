@@ -51,7 +51,7 @@
 }
 
 .quests__tip {
-  font-size: 14px;
+  font-size: 0.875rem;
   font-style: italic;
   padding-bottom: 8px;
 }
@@ -82,8 +82,28 @@
   outline: none;
 }
 
+/* Title, text and close button scroll inside the parchment when they don't
+   fit on screen (small phones, zoom). Until then nothing scrolls: the limit
+   is where the text used to start spilling out of the parchment, i.e. the
+   85vh box, minus the two 60px scroll borders, plus the 20px of it the
+   bottom border covers. The 20px padding (taken back by the margin, and
+   counted in the limit) leaves room for the title's swashes, which rise
+   above its box and would otherwise be clipped. */
+.quests__dialogScroll {
+  max-height: calc(85vh - 80px);
+  overflow-y: auto;
+  padding-top: 20px;
+  margin-top: -20px;
+}
+
 .quests__dialogTitle {
   font-weight: 600;
+}
+
+/* Focused when the dialog opens, as the start of the reading order: it's not
+   interactive, so no focus ring. */
+.quests__dialogTitle:focus {
+  outline: none;
 }
 
 .quests__dialogDescription {
@@ -92,8 +112,18 @@
   padding: 12px 16px;
 }
 
-.quests__dialogDescription > span {
-  font-size: 14px;
+.quests__dialogDescription p {
+  color: inherit;
+}
+
+/* A blank line between paragraphs, bullets and the stack */
+.quests__dialogDescription > * + * {
+  margin-top: 1lh;
+}
+
+/* The stack line */
+.quests__dialogDescription > p > span {
+  font-size: 0.875rem;
 }
 
 .scrollDialog__closeScroll {

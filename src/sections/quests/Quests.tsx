@@ -92,6 +92,16 @@ export const Quests = () => {
     openedFromRef.current?.focus({ preventScroll: true });
   };
 
+  // Radix focuses the first focusable element, 'close scroll' at the very
+  // bottom: start at the title instead, so screen readers read the quest
+  // from the top.
+  const titleRef = useRef<HTMLHeadingElement>(null);
+
+  const focusTitle = (event: Event) => {
+    event.preventDefault();
+    titleRef.current?.focus({ preventScroll: true });
+  };
+
   const openChange = (isOpen: boolean) => {
     if (!isOpen)
       setSelectedQuest(undefined);
@@ -111,7 +121,7 @@ export const Quests = () => {
       </p>
 
       <Dialog.Root open={selectedQuest !== undefined} onOpenChange={openChange}>
-        <ul className={styles.quests__list} onClickCapture={rememberOpenedFrom}>
+        <ul role="list" className={styles.quests__list} onClickCapture={rememberOpenedFrom}>
           <li>
             <QuestScroll title="Portfolio" onClick={() => setSelectedQuest(QUESTS.PORTFOLIO)} />
           </li>
@@ -169,26 +179,33 @@ export const Quests = () => {
 
         <Dialog.Portal>
           <Dialog.Overlay className={styles.quests__dialogOverlay} />
-          <Dialog.Content className={styles.quests__dialogContent} onCloseAutoFocus={returnFocusToScroll}>
+          {/* No aria-describedby: the description would be the whole quest,
+              read in one go (lists flattened) as the dialog opens. */}
+          <Dialog.Content
+            className={styles.quests__dialogContent}
+            aria-describedby={undefined}
+            onOpenAutoFocus={focusTitle}
+            onCloseAutoFocus={returnFocusToScroll}
+          >
             <div className={clsx(styles.quests__scrollBorder, styles.quests__topScroll)} />
 
-            <Dialog.Title className={styles.quests__dialogTitle}>
-              {selectedQuest}
-            </Dialog.Title>
-            <Dialog.Description asChild>
+            <div className={styles.quests__dialogScroll}>
+              <Dialog.Title ref={titleRef} tabIndex={-1} className={styles.quests__dialogTitle}>
+                {selectedQuest}
+              </Dialog.Title>
               <div className={styles.quests__dialogDescription}>
                 {QUESTS_MAP[selectedQuest as QUESTS]}
               </div>
-            </Dialog.Description>
 
-            <Dialog.Close asChild>
-              <button
-                className={styles.scrollDialog__closeScroll}
-                onClick={() => setSelectedQuest(undefined)}
-              >
-                close scroll
-              </button>
-            </Dialog.Close>
+              <Dialog.Close asChild>
+                <button
+                  className={styles.scrollDialog__closeScroll}
+                  onClick={() => setSelectedQuest(undefined)}
+                >
+                  close scroll
+                </button>
+              </Dialog.Close>
+            </div>
 
             <div className={clsx(styles.quests__scrollBorder, styles.quests__bottomScroll)} />
           </Dialog.Content>

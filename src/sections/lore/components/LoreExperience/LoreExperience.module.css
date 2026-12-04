@@ -8,4 +8,21 @@
 
 .position__text {
   color: var(--scroll-text-color);
+  font-family: var(--font-roboto-condensed), sans-serif;
+}
+
+/* Roles read as running text: headings look like the text around them
+   (the role's title is bolded with <strong>) */
+.position__text h4 {
+  font: inherit;
+}
+
+.position__text :is(h4, p, li) {
+  color: inherit;
+}
+
+/* A blank line before each role after the first, and before a list */
+.position__text > h4:not(:first-child),
+.position__text > ul {
+  margin-top: 1lh;
 }

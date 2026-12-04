@@ -43,8 +43,13 @@
   cursor: pointer;
 }
 
+/* The glow alone also marks the selected skill, and keyboard focus always
+   sits on the selected tab: the outline shows where focus is. Keyboard only
+   (:focus-visible), so mouse and touch users never see it. */
 .skills__list > li > button:focus-visible {
   box-shadow: 0 0 4px #99774c,0 0 8px #a17e51;
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
 }
 
 .skills__list > li:hover {
@@ -64,7 +69,7 @@
 }
 
 .skills_descriptionHint {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-style: italic;
   text-align: center;
   margin-bottom: 4px;

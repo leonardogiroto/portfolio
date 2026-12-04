@@ -5,7 +5,7 @@ export const SkillSetComplementary = () => {
     <>
       <h3>Complementary Roles</h3>
 
-      <ul className={styles.skills_complementaryList}>
+      <ul role="list" className={styles.skills_complementaryList}>
         <li>Requirements Engineering</li>
         <li>Tech Lead Engineer</li>
         <li>Agile & Scrum</li>

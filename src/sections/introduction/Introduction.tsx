@@ -8,17 +8,18 @@ export const Introduction = () => {
       <div className={clsx(styles.introduction__scrollBorder, styles.introduction__topScroll)} />
 
       <div className={clsx("container", styles.introduction__content)}>
-        <h2 id="introduction-heading" className={styles.introduction__title}>Once upon a time...</h2>
+        {/* The hidden label tells screen reader users what the section is
+            about, like the visible labels of the other sections do */}
+        <h2 id="introduction-heading" className={styles.introduction__title}>
+          Once upon a time...<span className="visuallyHidden"> About me</span>
+        </h2>
 
-        <p className={styles.introduction__text}>
-          We all have a hero inside of us and stories about the paths we have chosen and what we have learned from them.
-          <br /><br />
-          Our hero was born in the lands of Rio de Janeiro, where he began his journey for knowledge under great masters. Always searching for new quests, life led him to a new land for him to explore: São Paulo. He has always dreamt big.
-          <br /><br />
-          No job is too big or too hard for him, no matter what lies ahead. He is always thirsty for knowledge and is a very quick learner. Passionate about his craft, he learns from others and shares what he knows, for even the wisest sage still has something to learn.
-          <br /><br />
-          But there is one foe he cannot stand: the status quo. So he keeps seeking new adventures, be it new projects, learning new skills or going faraway places. Once he sets his mind on something, he sees it through to the end; some would say stubborn, others persistent... Maybe both? 
-        </p>
+        <div className={styles.introduction__text}>
+          <p>We all have a hero inside of us and stories about the paths we have chosen and what we have learned from them.</p>
+          <p>Our hero was born in the lands of Rio de Janeiro, where he began his journey for knowledge under great masters. Always searching for new quests, life led him to a new land for him to explore: São Paulo. He has always dreamt big.</p>
+          <p>No job is too big or too hard for him, no matter what lies ahead. He is always thirsty for knowledge and is a very quick learner. Passionate about his craft, he learns from others and shares what he knows, for even the wisest sage still has something to learn.</p>
+          <p>But there is one foe he cannot stand: the status quo. So he keeps seeking new adventures, be it new projects, learning new skills or going faraway places. Once he sets his mind on something, he sees it through to the end; some would say stubborn, others persistent... Maybe both?</p>
+        </div>
 
         <img
           className={styles.introduction__image}

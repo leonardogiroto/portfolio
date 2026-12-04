@@ -1,8 +1,8 @@
 import clsx from 'clsx';
 import styles from './SkillListItem.module.css';
+import { skillPanelId, skillTabId } from '../../skillIds';
 
 type SkillListItemProps = {
-  ariaControls: string;
   isSelected: boolean;
   title: string;
   iconSrc: string;
@@ -10,16 +10,25 @@ type SkillListItemProps = {
 };
 
 export const SkillListItem = (props: SkillListItemProps) => {
-  const { ariaControls, isSelected, title, iconSrc, onSkillClick } = props;
+  const { isSelected, title, iconSrc, onSkillClick } = props;
 
-  // Both states are in the page from the start and CSS shows the right one, so
-  // switching skills never waits on an image download. fetchPriority="low"
-  // keeps them from competing with the first paint (and from being preloaded).
+  // A tab of the skill group's tablist: only the selected tab is in the Tab
+  // order, the arrow keys move between them (see onSkillTabsKeyDown). Its
+  // name comes from title, which also keeps the tooltip on hover.
+  //
+  // Both icon states are in the page from the start and CSS shows the right
+  // one, so switching skills never waits on an image download.
+  // fetchPriority="low" keeps them from competing with the first paint (and
+  // from being preloaded).
   return (
-    <li className={clsx(isSelected && styles['skills__listItem--selected'])}>
+    <li role="presentation" className={clsx(isSelected && styles['skills__listItem--selected'])}>
       <button
-        aria-controls={ariaControls}
-        aria-expanded={isSelected}
+        type="button"
+        role="tab"
+        id={skillTabId(title)}
+        aria-selected={isSelected}
+        aria-controls={skillPanelId(title)}
+        tabIndex={isSelected ? 0 : -1}
         onClick={onSkillClick}
         title={title}
       >
