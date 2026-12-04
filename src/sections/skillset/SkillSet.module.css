@@ -74,3 +74,15 @@
     display: none;
   }
 }
+
+/* Desktop: stack all descriptions in the same cell so the area always
+   fits the longest one and switching skills doesn't shift the layout. */
+@media screen and (min-width: 961px) {
+  .skills_description {
+    flex: 1;
+    display: grid;
+  }
+  .skills_description > * {
+    grid-area: 1 / 1;
+  }
+}

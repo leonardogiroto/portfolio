@@ -1,0 +1,17 @@
+.questBullets {
+  text-align: left;
+  /* Same blank line the <br /><br /> breaks leave between paragraphs */
+  margin-bottom: 1lh;
+}
+
+.questBullets > li {
+  color: inherit;
+  position: relative;
+  padding-left: 1.25em;
+}
+
+.questBullets > li::before {
+  content: '●';
+  position: absolute;
+  left: 0;
+}

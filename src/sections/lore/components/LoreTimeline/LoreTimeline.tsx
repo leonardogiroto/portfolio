@@ -5,6 +5,9 @@ export const LoreTimeline = () => {
   return (
     <div className={styles.timeline}>
       <ol className={styles.timeline__years}>
+        <li>2026</li>
+        <li>2025</li>
+        <li>2024</li>
         <li>2023</li>
         <li>2022</li>
         <li>2021</li>
@@ -20,6 +23,9 @@ export const LoreTimeline = () => {
 
       <div className={styles.timeline__line}>
         <div className={clsx(styles.timeline__dot, styles.timeline__firstDot)} ></div>
+        <div className={styles.timeline__dot} ></div>
+        <div className={styles.timeline__dot} ></div>
+        <div className={styles.timeline__dot} ></div>
         <div className={styles.timeline__dot} ></div>
         <div className={styles.timeline__dot} ></div>
         <div className={styles.timeline__dot} ></div>

@@ -6,7 +6,7 @@ export const SkilLSetIntro = () => {
       <p>
         Our hero is a versatile software sage, combining knowledge he has learned throughout his journey;
         <br className="hideSm" />
-        &nbsp;and of his greatest strengths is the ability to rapidly learn any new skills needed.
+        &nbsp;and one of his greatest strengths is the ability to rapidly learn any new skills needed.
       </p>
     </div>
   );

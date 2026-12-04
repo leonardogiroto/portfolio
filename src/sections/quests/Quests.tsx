@@ -4,7 +4,7 @@ import clsx from "clsx";
 import styles from './Quests.module.css';
 import * as Dialog from "@radix-ui/react-dialog";
 import { PortfolioQuest } from "./projects/PortfolioQuest";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ProseekQuest } from "./projects/ProseekQuest";
 import { ClubPetQuest } from "./projects/ClubPetQuest";
 import { EndoviewQuest } from "./projects/EndoviewQuest";
@@ -14,15 +14,23 @@ import { QualicorpQuest } from "./projects/QualicorpQuest";
 import { MicrofrontendsQuest } from "./projects/MicrofrontendsQuest";
 import { CopanPlatformQuest } from "./projects/CopanPlatformQuest";
 import { InterviewRevampQuest } from "./projects/InterviewRevampQuest";
-import { LegacyAPIQuest } from "./projects/LegacyAPIQuest";
 import { LoftMarketplaceQuest } from "./projects/LoftMarketplace";
+import { GoToMarketQuest } from "./projects/GoToMarketQuest";
+import { AIKnowledgeBaseQuest } from "./projects/AIKnowledgeBaseQuest";
+import { DigitalHealthAppQuest } from "./projects/DigitalHealthAppQuest";
+import { HavenQuest } from "./projects/HavenQuest";
+import { CaringModernizationQuest } from "./projects/CaringModernizationQuest";
 
 enum QUESTS {
   PORTFOLIO = 'Portfolio (2026)',
+  GO_TO_MARKET = 'Go-to-Market Engine (2026)',
+  AI_KNOWLEDGE_BASE = 'AI Knowledge Base (2026)',
+  DIGITAL_HEALTH_APP = 'Digital Health App (2026)',
+  HAVEN = 'Haven: AI Spec Generator (2025)',
+  CARING_MODERNIZATION = 'Caring.com Modernization (2024)',
   MICROFRONTENDS = 'Microfrontends: Legacy Projects (2023)',
-  COPAN_PLATFORM = 'Copan Platform (2022)',
+  COPAN_PLATFORM = 'Copan Platform (2023)',
   INTERVIEW_REVAMP = 'Interviews Revamp (2022)',
-  LEGACY_API = 'Legacy API (2021)',
   LOFT_MARKETPLACE = 'Loft Marketplace (2021)',
   PROSEEK = 'ProSeek (2019)',
   LSWORKS = 'LS Works (2018)',
@@ -34,10 +42,14 @@ enum QUESTS {
 
 const QUESTS_MAP = {
   [QUESTS.PORTFOLIO]: <PortfolioQuest />,
+  [QUESTS.GO_TO_MARKET]: <GoToMarketQuest />,
+  [QUESTS.AI_KNOWLEDGE_BASE]: <AIKnowledgeBaseQuest />,
+  [QUESTS.DIGITAL_HEALTH_APP]: <DigitalHealthAppQuest />,
+  [QUESTS.HAVEN]: <HavenQuest />,
+  [QUESTS.CARING_MODERNIZATION]: <CaringModernizationQuest />,
   [QUESTS.MICROFRONTENDS]: <MicrofrontendsQuest />,
   [QUESTS.COPAN_PLATFORM]: <CopanPlatformQuest />,
   [QUESTS.INTERVIEW_REVAMP]: <InterviewRevampQuest />,
-  [QUESTS.LEGACY_API]: <LegacyAPIQuest />,
   [QUESTS.LOFT_MARKETPLACE]: <LoftMarketplaceQuest />,
   [QUESTS.PROSEEK]: <ProseekQuest />,
   [QUESTS.LSWORKS]: <LSWorksQuest />,
@@ -66,6 +78,19 @@ const QuestScroll = (props: QuestScrollProps) => {
 
 export const Quests = () => {
   const [selectedQuest, setSelectedQuest] = useState<QUESTS>();
+  // All scrolls share one dialog, and Radix only keeps the last rendered
+  // trigger to return focus to, so closing a quest jumped focus (and the page)
+  // to the last scroll. Remember the scroll that was actually clicked instead.
+  const openedFromRef = useRef<HTMLButtonElement | null>(null);
+
+  const rememberOpenedFrom = (event: React.MouseEvent<HTMLUListElement>) => {
+    openedFromRef.current = (event.target as HTMLElement).closest('button');
+  };
+
+  const returnFocusToScroll = (event: Event) => {
+    event.preventDefault();
+    openedFromRef.current?.focus({ preventScroll: true });
+  };
 
   const openChange = (isOpen: boolean) => {
     if (!isOpen)
@@ -81,21 +106,33 @@ export const Quests = () => {
       </p>
 
       <Dialog.Root open={selectedQuest !== undefined} onOpenChange={openChange}>
-        <ul className={styles.quests__list}>
+        <ul className={styles.quests__list} onClickCapture={rememberOpenedFrom}>
           <li>
             <QuestScroll title="Portfolio" onClick={() => setSelectedQuest(QUESTS.PORTFOLIO)} />
           </li>
           <li>
-            <QuestScroll title="Microfrontends: Legacy Projects" onClick={() => setSelectedQuest(QUESTS.MICROFRONTENDS)} />
+            <QuestScroll title="Digital Health App" onClick={() => setSelectedQuest(QUESTS.DIGITAL_HEALTH_APP)} />
+          </li>
+          <li>
+            <QuestScroll title="Go-to-Market Engine" onClick={() => setSelectedQuest(QUESTS.GO_TO_MARKET)} />
+          </li>
+          <li>
+            <QuestScroll title="AI Knowledge Base" onClick={() => setSelectedQuest(QUESTS.AI_KNOWLEDGE_BASE)} />
+          </li>
+          <li>
+            <QuestScroll title="Haven: AI Spec Generator" onClick={() => setSelectedQuest(QUESTS.HAVEN)} />
+          </li>
+          <li>
+            <QuestScroll title="Caring.com Modernization" onClick={() => setSelectedQuest(QUESTS.CARING_MODERNIZATION)} />
           </li>
           <li>
             <QuestScroll title="Copan Platform" onClick={() => setSelectedQuest(QUESTS.COPAN_PLATFORM)} />
           </li>
           <li>
-            <QuestScroll title="Interviews Revamp" onClick={() => setSelectedQuest(QUESTS.INTERVIEW_REVAMP)} />
+            <QuestScroll title="Microfrontends: Legacy Projects" onClick={() => setSelectedQuest(QUESTS.MICROFRONTENDS)} />
           </li>
           <li>
-            <QuestScroll title="Legacy API Shutdown" onClick={() => setSelectedQuest(QUESTS.LEGACY_API)} />
+            <QuestScroll title="Interviews Revamp" onClick={() => setSelectedQuest(QUESTS.INTERVIEW_REVAMP)} />
           </li>
           <li>
             <QuestScroll title="Loft Marketplace" onClick={() => setSelectedQuest(QUESTS.LOFT_MARKETPLACE)} />
@@ -127,14 +164,16 @@ export const Quests = () => {
 
         <Dialog.Portal>
           <Dialog.Overlay className={styles.quests__dialogOverlay} />
-          <Dialog.Content className={styles.quests__dialogContent}>
+          <Dialog.Content className={styles.quests__dialogContent} onCloseAutoFocus={returnFocusToScroll}>
             <div className={clsx(styles.quests__scrollBorder, styles.quests__topScroll)} />
 
             <Dialog.Title className={styles.quests__dialogTitle}>
               {selectedQuest}
             </Dialog.Title>
-            <Dialog.Description className={styles.quests__dialogDescription}>
-              {QUESTS_MAP[selectedQuest as QUESTS]}
+            <Dialog.Description asChild>
+              <div className={styles.quests__dialogDescription}>
+                {QUESTS_MAP[selectedQuest as QUESTS]}
+              </div>
             </Dialog.Description>
 
             <Dialog.Close asChild>
@@ -150,6 +189,17 @@ export const Quests = () => {
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>
+
+      {/* Dialog content only renders when a scroll is opened, so keep every
+          quest in the HTML too: crawlers and AI assistants can read them. */}
+      <div hidden>
+        {Object.entries(QUESTS_MAP).map(([title, content]) => (
+          <article key={title}>
+            <h4>{title}</h4>
+            <div>{content}</div>
+          </article>
+        ))}
+      </div>
     </section>
   );
 };

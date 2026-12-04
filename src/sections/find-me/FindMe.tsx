@@ -24,7 +24,10 @@ export const FindMe = () => {
           São Paulo, SP - Brasil (GMT -3)
           <br /><br />
   
-          My email is <span className={styles.findMe__highlight}>leonardo.giroto@gmail.com</span> &<br />
+          My email is{' '}
+          <a className={styles.findMe__highlight} href="mailto:leonardo.giroto@gmail.com">
+            leonardo.giroto@gmail.com
+          </a> &<br />
           you can also find me on&nbsp;
           <a
             className={styles.findMe__highlight}

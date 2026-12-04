@@ -1,0 +1,82 @@
+# Leonardo Giroto
+
+> Staff Software Engineer and Tech Lead based in São Paulo, Brazil, with 12+ years of full-stack experience and a frontend specialty. Works AI-first, from building RAG and agentic systems to embedding AI into how teams document, build and ship software, without trading quality for speed.
+
+This is the personal portfolio of Leonardo Soares Giroto ("Leo"), written as a fantasy RPG character sheet: "Character Skillset" is skills, "Lore" is professional experience, "Quests" are projects, "Achievements" are education and volunteer work, and "Guilds" are personal interests. Everything is on a single page at https://leothedev.me.
+
+## Character Skillset
+
+### Specialization: AI-First Engineer
+
+- AI-First Development: uses AI across the whole delivery cycle (scoping, coding, review, testing and documentation) with MCP-connected tools and strict quality standards. Works daily with Cursor and Claude Code, leading teams in AI-assisted workflows.
+- AI Agents: builds agentic AI workflows that gather context, validate and act, with humans in the loop where it matters. Designs them as real services with LangChain and NestJS, from guided requirement flows to AI-driven lead generation.
+- Context Engineering: gives AI the right context to produce accurate and consistent results, combining retrieval-augmented generation (RAG), prompt design and structured inputs.
+- Skills & Sub Agents: builds reusable Skills and Sub Agents that teams across the company share and use in their projects, moving teams from ad-hoc prompting to repeatable AI-assisted workflows.
+
+### Primary Role: Frontend Engineer
+
+- Building Interfaces: scalable web applications with React, Next.js and TypeScript, on solid accessibility foundations. Also experienced with Angular.
+- Mobile Apps: cross-platform iOS and Android apps with React Native and Expo, from custom in-app messaging to secure Keycloak authentication, plus native health data integrations with continuous monitoring devices.
+- Design Systems: creates Design Systems from scratch, improving company-wide productivity and delivery quality while giving AI tools a consistent foundation to build on.
+- Web Performance & SEO: performant frontends with solid SEO and Web Vitals, ready to be found by search engines and AI assistants alike.
+
+### Secondary Role: Backend Engineer
+
+- APIs & Services: APIs and services with Node.js and NestJS, including services that integrate LLMs and expose tools for AI agents; authentication, BFFs and gateways.
+- Databases: data models that serve both products and AI, from relational schemas to vector databases for RAG; SQL and NoSQL, query optimization, indexes and replicas.
+- Data Migrations: moves production data from legacy systems to new ones with no data loss, through data migration pipelines during large-scale modernizations.
+- System Architecture: helps shape backend architecture, choosing between modular monoliths, microservices and serverless, balancing complexity, cost and team autonomy.
+
+### Complementary Roles
+
+Requirements Engineering, Tech Lead, Agile & Scrum, Technical Writing, Mentoring, Observability.
+
+## Lore (experience)
+
+- Able (consultancy), June 2023 - December 2026.
+  - Staff Software Engineer - Tech Lead, June 2025 - December 2026: leading, hands-on, the cross-platform iOS and Android app of a digital health platform for a global pharmaceutical company, owning technical direction, delivery and people management.
+  - Staff Software Engineer - Tech Lead, June 2026 - December 2026: internal AI enablement and go-to-market. Leading the technical side of Able's go-to-market strategy (first-party funnel attribution, AI-driven lead generation) and contributing reusable Skills and Sub Agents to Able's internal AI knowledge base.
+  - Staff Software Engineer - Tech Lead, January 2025 - June 2025: led the team building Haven, an AI-powered document generation platform for a global pharmaceutical company, using RAG and agentic AI workflows.
+  - Senior Software Engineer II, June 2023 - December 2024: legacy systems modernization for Caring.com, a US senior care marketplace; rebuilt the Reviews product, then migrated production data with no downtime or data loss.
+- Loft (Brazilian real estate startup), April 2020 - June 2023.
+  - Staff Software Engineer, September 2022 - June 2023: frontend platform team; a platform to scale the Design System across brands and technologies, the frontend monorepo and microfrontends for the Loft Group.
+  - Senior Software Engineer, April 2021 - September 2022: product team for the most strategic products, such as the home details page, focused on SEO, web performance and lead conversion.
+  - Software Engineer, April 2020 - March 2021: frontend platform team; Design System, observability, productivity and web performance tooling.
+  - D&I Committee: leadership of the Pride at Loft diversity committee for the LGBTQIA+ community.
+- TG4 (consultancy), July 2014 - April 2020. Full stack engineer at a software house building web and mobile solutions for companies and entrepreneurs: Senior Full Stack Engineer (2019 - 2020), Full Stack Engineer (2016 - 2019), Software Engineer Intern (2014 - 2016).
+- Junior Enterprise PUC-Rio, November 2012 - April 2014. Consultant and manager: business plans for entrepreneurs, websites for clients, strategic decisions and small team management.
+
+## Quests (projects)
+
+- Portfolio (2026): this website, with strong SEO, web performance and accessibility, and AI-friendly through structured data and this llms.txt. Next.js, React and TypeScript.
+- Digital Health App (2026): cross-platform mobile app for a global pharmaceutical company's digital health platform, leading the team through shifting requirements and several client stakeholders. Native health data integrations with Apple Health, Health Connect and continuous monitoring devices; consent-based data sharing so patients choose who can see and manage their health data; custom in-app messaging and video calls with LiveKit; AI-assisted workflows for technical specs, coding, code review, testing and documentation. React Native, Expo, NestJS, TypeScript.
+- Go-to-Market Engine (2026): Able's first-party funnel attribution and AI-driven lead generation. A first-party system tracking funnel attribution across acquisition channels, starting with Able's website; AI agents monitoring the web for conversations about AI transformation, turning those insights into leads and into a publication researched and drafted by AI agents with a human in the loop. Next.js, React, TypeScript, NestJS, AI agents.
+- AI Knowledge Base (2026): reusable Skills and Sub Agents in a shared inventory that teams across Able contribute to and use in their own projects, turning what works in one team into shared knowledge for the whole company.
+- Haven: AI Spec Generator (2025): AI-powered document generation platform for a global pharmaceutical company. RAG and agentic AI workflows grounding specs in an existing knowledge base; guided flows that gather and validate requirements with stakeholders; specs as living documents refined with AI as requirements shift; Confluence integration for publishing. Next.js, React, TypeScript, NestJS, LangChain.
+- Caring.com Modernization (2024): large-scale modernization of a live US senior care marketplace. Rebuilt the Reviews product on a modern stack, delivered on the agreed deadline; on the Platform team, built a data migration pipeline that moved all legacy data into the new system with no downtime or data loss. Next.js, React, TypeScript, NestJS, Fivetran, Snowflake, AWS SNS and SQS.
+- Copan Platform (2023): Design System platform for the Loft Group; base design tokens and components extended per brand, delivering 6 libraries (4 React, 2 Flutter) in less than 6 months. Style Dictionary, React, Stitches, Flutter.
+- Microfrontends: Legacy Projects (2023): microfrontends with Web Components that let teams build on acquired legacy PHP and jQuery projects with React and the company Design System.
+- Interviews Revamp (2022): wrote the RFC for and led a new frontend interview process at Loft, including a new coding challenge, evaluation criteria and interviewer training.
+- Loft Marketplace (2021): real estate marketplace and home details page; visit-scheduling conversion raised over 100%, performance scores from very poor to excellent, significant growth in organic leads. Next.js with SSR, React, TypeScript.
+- ProSeek (2019): learning management system sponsored by BTG Pactual for its LATAM employees. Angular, C# .NET Core, MongoDB.
+- LS Works (2018): web games as cognitive therapy for children with dyslexia, with progress tracking for tutors. Angular, Auth0, Node.js, MongoDB.
+- Qualicorp Realtors App (2018): mobile app for health insurance brokers to sell and follow proposals until contract signing. Ionic, C# .NET Core, MySQL.
+- ClubPet RJ (2017): scheduling and payments for pet day care and hotel services, with a loyalty program. Angular, Ruby on Rails, MySQL.
+- Endoview (2017): patient questionnaires and dashboards for a gastroenterology clinic. Angular, C# .NET Core, MySQL.
+- YouBurger (2015): self-service ordering totems, kitchen software and franchise management for a burger chain. AngularJS, Python, SQL Server.
+
+## Achievements
+
+- Bachelor's in Computer Engineering with a Minor in Entrepreneurship, PUC-Rio (January 2012 - July 2017), with a scholarship obtained from the entrance exam.
+- Languages: Portuguese (native), English (fluent, C2), Spanish (B2).
+- Volunteer: engineering mentoring for underprivileged people starting a software career (July 2019 - present); frontend interview simulations for Laboratoria bootcamp graduates (August 2020 - October 2021); landing pages and campaigns for the animal protection NGO Ação Animal (January 2017 - September 2018).
+
+## Guilds (interests)
+
+Gamer, traveller, LGBT+ pride, animal protection, nature lover, hobbyist cosplay.
+
+## Links
+
+- [Portfolio](https://leothedev.me)
+- [LinkedIn](https://www.linkedin.com/in/leonardo-giroto/)
+- [Email](mailto:leonardo.giroto@gmail.com)
