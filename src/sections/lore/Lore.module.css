@@ -7,7 +7,7 @@
 }
 
 .lore__title {
-  margin-bottom: 28px;
+  margin-bottom: 20px;
   color: var(--scroll-title-color);
 }
 
@@ -17,7 +17,7 @@
 
 .lore__intro {
   color: var(--scroll-text-color);
-  margin-bottom: 32px;
+  margin-bottom: 28px;
 }
 
 .lore__content {

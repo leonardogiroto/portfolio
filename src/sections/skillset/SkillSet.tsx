@@ -29,15 +29,15 @@ export const SkillSet = () => {
   const [selectedBackendSkill, setSelectedBackendSkill] = useState<BACKEND_SKILLS>(BACKEND_SKILLS.APIS_BUILD);
   
   return (
-    <div id="SkillSet" className={clsx("container", styles.skills)}>
-      <h3>Character Skillset</h3>
+    <section id="SkillSet" aria-labelledby="skillset-heading" className={clsx("container", styles.skills)}>
+      <h3 id="skillset-heading">Character Skillset</h3>
 
       <SkilLSetIntro />
 
       <div className="divider" />
 
       <SkillSetRole title="Primary Role: Frontend Engineer">
-        These skills are where our hero excels and have been specializing his efforts through the years.<br />
+        These skills are where our hero excels and has focused his efforts over the years.<br />
         He has a vast and deep experience and is ready to face any challenges that may appear with expertise.
       </SkillSetRole>
 
@@ -94,8 +94,8 @@ export const SkillSet = () => {
             iconSrc="assets/icons/diamond.png"
             title="Building Interfaces"
           >
-            <p>Creates interfaces with great user experiences to achieve business&apos; goals.</p>
-            <p>Uses HTML, CSS and frameworks. Knows both Javascript and Typescript, as well as builds scalable project with React and Angular.</p>
+            <p>Creates interfaces with great user experiences to achieve business goals.</p>
+            <p>Uses HTML, CSS and frameworks. Knows both Javascript and Typescript, as well as builds scalable projects with React and Angular.</p>
           </SkillDescription>
 
           <SkillDescription
@@ -104,7 +104,7 @@ export const SkillSet = () => {
             title="Design Systems"
           >
             <p>Uses Design Systems to build accessible and consistent interfaces more efficiently.</p>
-            <p>Creates Design Systems from scratch following best practices and enhancing teams productivity and delivery quality.</p>
+            <p>Creates Design Systems from scratch following best practices and enhancing team productivity and delivery quality.</p>
           </SkillDescription>
 
           <SkillDescription
@@ -112,8 +112,8 @@ export const SkillSet = () => {
             iconSrc="assets/icons/core.png"
             title="Web Vitals"
           >
-            <p>Builds performant Frontends ensuring it has solid SEO and Web Vitals.</p>
-            <p>Investigate bottlenecks and enhance the performance of web applications, providing better user experience and leads conversion.</p>
+            <p>Builds performant Frontends ensuring they have solid SEO and Web Vitals.</p>
+            <p>Investigates bottlenecks and enhances the performance of web applications, providing better user experience and leads conversion.</p>
           </SkillDescription>
 
           <SkillDescription
@@ -121,8 +121,8 @@ export const SkillSet = () => {
             iconSrc="assets/icons/flag.png"
             title="Microfrontends"
           >
-            <p>Designs and implements Microfrontends solutions to boost teams productivity.</p>
-            <p>Proposes solutions to reduce projects complexity and maintenance costs, while giving teams autonomy and allowing faster releases.</p>
+            <p>Designs and implements Microfrontends solutions to boost team productivity.</p>
+            <p>Proposes solutions to reduce project complexity and maintenance costs, while giving teams autonomy and allowing faster releases.</p>
           </SkillDescription>
         </div>
       </div>
@@ -130,7 +130,7 @@ export const SkillSet = () => {
       <div className="divider" />
 
       <SkillSetRole title="Secondary Role: Backend Engineer">
-        A great sage knows his way around with a vast knowledge to face any kind of challenge.<br />
+        A great sage knows his way around and has the broad knowledge to face any challenge.<br />
         He has had quite some experience as well and knows where to go when he needs to deepen his skills.
       </SkillSetRole>
 
@@ -187,8 +187,8 @@ export const SkillSet = () => {
             iconSrc="assets/icons/dialog.png"
             title="REST APIs"
           >
-            <p>Builds simple and flexible REST APIs to serve web pages contents.</p>
-            <p>Creates scalabe APIs, proposing solutions based on the requirements (Authentication, BFFs, Gateways, etc.).</p>
+            <p>Builds simple and flexible REST APIs to serve web page content.</p>
+            <p>Creates scalable APIs, proposing solutions based on the requirements (Authentication, BFFs, Gateways, etc.).</p>
           </SkillDescription>
 
           <SkillDescription
@@ -197,7 +197,7 @@ export const SkillSet = () => {
             title="Databases"
           >
             <p>Uses databases for storing simple data or large volumes of data.</p>
-            <p>Proposes usage of the right tools for the right job (SQL vs NoSQL) and solutions for scalability (Queries optimization, Indexes, Replicas, etc.).</p>
+            <p>Proposes usage of the right tools for the right job (SQL vs NoSQL) and solutions for scalability (Query optimization, Indexes, Replicas, etc.).</p>
           </SkillDescription>
 
           <SkillDescription
@@ -205,8 +205,8 @@ export const SkillSet = () => {
             iconSrc="assets/icons/balance.png"
             title="Microservices"
           >
-            <p>Designs and implements Microservices solutions to boost teams productivity.</p>
-            <p>Proposes solutions to reduce projects complexity and maintenance costs, while giving teams autonomy and allowing faster releases.</p>
+            <p>Designs and implements Microservices solutions to boost team productivity.</p>
+            <p>Proposes solutions to reduce project complexity and maintenance costs, while giving teams autonomy and allowing faster releases.</p>
           </SkillDescription>
 
           <SkillDescription
@@ -223,6 +223,6 @@ export const SkillSet = () => {
       <div className="divider" />
 
       <SkillSetComplementary />
-    </div>
+    </section>
   );
 };

@@ -41,26 +41,33 @@
   height: 68px;
 }
 
-.education__listing {
-  display: flex;
-  justify-content: space-between;
-  max-width: 760px;
-  margin: 48px auto 20px auto;
-}
-
 .education__university {
-  flex: 4;
+  margin: 48px 0px 36px 0px;
 }
 
 .education__university > h4 {
   margin-bottom: 12px;
 }
 
-.education__studies {
-  flex: 5;
-  text-align: right;
+/* Mobile: degree details stacked under the school, one blank line apart */
+.education__degree {
+  margin-top: 1.4em;
 }
 
-.education__studies > ul > li {
-  margin: 8px 0px;
+/* Desktop: school on the left, degree details on the right */
+@media screen and (min-width: 961px) {
+  .education__university {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 32px;
+  }
+
+  .education__university > h4 {
+    grid-column: 1 / -1;
+  }
+
+  .education__degree {
+    margin-top: 0;
+    text-align: right;
+  }
 }

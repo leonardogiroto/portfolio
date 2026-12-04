@@ -4,14 +4,14 @@ import { Education } from '../education/Education';
 
 export const Achievements = () => {
   return (
-    <div id="Achievements" className={clsx(styles.achievements, "container")}>
-      <h3>
+    <section id="Achievements" aria-labelledby="achievements-heading" className={clsx(styles.achievements, "container")}>
+      <h3 id="achievements-heading">
         <img src="assets/icons/trophy.png" className="icon"  alt="" width="50" height="50" />
         Achievements
       </h3>
 
       <p className={styles.achievements__intro}>
-        Leo has ventured far and wide and had many experiences along the way, which helped developing who he is today.
+        Achievements unlocked along our hero&apos;s journey.
       </p>
 
       <Education />
@@ -21,7 +21,7 @@ export const Achievements = () => {
       <dl className={styles.achievements__list}>
         <dt>Engineering Mentoring | July 2019 - Present</dt>
         <dd>
-        Mentoring underprivileged folks who desire to learn and/or have a career in Software Engineering, especially those aiming web development.
+          Mentoring underprivileged folks who desire to learn and/or have a career in Software Engineering, including helping them prepare for technical interviews.
         </dd>
 
         <dt>Laboratoria  | August 2020 - October 2021</dt>
@@ -30,12 +30,11 @@ export const Achievements = () => {
           Hosting a Frontend interview simulation and providing accurate feedback for them, helping them reach their first job opportunity.
         </dd>
 
-        <dt>ONG Ação Animal (Animal Protection) | January 2017 - September 2018</dt>
+        <dt>NGO Ação Animal | January 2017 - September 2018</dt>
         <dd>
-          Development of hotsites for Marketing Campaigns, as well as execution of those campaigns.
-          General help in adoption campaigns and taking care of the shelter.
+          Animal protection NGO volunteer, helping with development of landing pages for Marketing Campaigns, as well as execution of those campaigns and general help in adoption campaigns and taking care of the shelter.
         </dd>
       </dl>
-    </div>
+    </section>
   );
 };

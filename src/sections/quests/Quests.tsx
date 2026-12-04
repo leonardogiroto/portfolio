@@ -18,7 +18,7 @@ import { LegacyAPIQuest } from "./projects/LegacyAPIQuest";
 import { LoftMarketplaceQuest } from "./projects/LoftMarketplace";
 
 enum QUESTS {
-  PORTFOLIO = 'Portfolio (2023)',
+  PORTFOLIO = 'Portfolio (2026)',
   MICROFRONTENDS = 'Microfrontends: Legacy Projects (2023)',
   COPAN_PLATFORM = 'Copan Platform (2022)',
   INTERVIEW_REVAMP = 'Interviews Revamp (2022)',
@@ -73,12 +73,11 @@ export const Quests = () => {
   }
 
   return (
-    <div id="Quests" className={clsx("container", styles.quests)}>
-      <h3>Quests</h3>
+    <section id="Quests" aria-labelledby="quests-heading" className={clsx("container", styles.quests)}>
+      <h3 id="quests-heading">Quests</h3>
 
       <p>
-        Our hero has been a part of great adventures since the beggining of his career path.<br />
-        From the simplest to the harshest, he has committed to many quests, which he proudly displays for exploration! 
+        Our hero has been a part of great adventures; from the simplest to the harshest, he proudly displays it here! 
       </p>
 
       <Dialog.Root open={selectedQuest !== undefined} onOpenChange={openChange}>
@@ -151,6 +150,6 @@ export const Quests = () => {
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>
-    </div>
+    </section>
   );
 };

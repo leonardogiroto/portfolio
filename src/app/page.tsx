@@ -10,32 +10,34 @@ import { Quests } from '@/sections/quests/Quests';
 
 export default function Home() {
   return (
-    <main className={styles.main}>
+    <>
       <Header />
 
-      <Introduction />
+      <main className={styles.main}>
+        <Introduction />
 
-      <SkillSet />
+        <SkillSet />
 
-      <div style={{ marginTop: '60px' }} />
+        <div style={{ marginTop: '60px' }} />
 
-      <Lore />
+        <Lore />
 
-      <div style={{ marginTop: '60px' }} />
+        <div style={{ marginTop: '60px' }} />
 
-      <Quests />
+        <Quests />
 
-      <div className="divider" />
+        <div className="divider" />
 
-      <Achievements />
+        <Achievements />
 
-      <div className="divider" />
+        <div className="divider" />
 
-      <Guilds />
+        <Guilds />
 
-      <div className="divider" />
+        <div className="divider" />
 
-      <FindMe />
-    </main>
+        <FindMe />
+      </main>
+    </>
   )
 }

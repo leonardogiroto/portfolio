@@ -4,13 +4,9 @@ export const SkilLSetIntro = () => {
   return (
     <div className={styles.skills__intro}>
       <p>
-        Our hero is a versatile software sage, combining knowledges he has learned throughout his journey.
-      </p>
-
-      <p className={styles.skills__intro}>
-        One of his greatest strenghts is the ability to rapidly learn any new skills;
+        Our hero is a versatile software sage, combining knowledge he has learned throughout his journey;
         <br className="hideSm" />
-        and in the same way he is devoted to learning, he is passionate about sharing his wisdom. 
+        &nbsp;and of his greatest strengths is the ability to rapidly learn any new skills needed.
       </p>
     </div>
   );

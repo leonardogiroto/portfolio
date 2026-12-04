@@ -1,13 +1,13 @@
 export const PortfolioQuest = () => {
   return (
     <>
-      The website you are currently accessing (and hopefully you like it!)
+      This website (I hope you like it)!
       <br /><br />
-      The challenge here was to create a portfolio which was creative and professional; to display my abilities as an engineer, my professional experience and some of what I have learned and built so far.
+      The challenge was to create a creative and professional portfolio showing my abilities as an engineer, my professional experience and some of what I have learned and built.
       <br /><br />
-      I have also ensured that it has excelente SEO, web performance and an accessible experience, as well as analytics integration.
+      I have ensured it has excellent SEO, web performance and accessible experience, as well as an analytics integration.
       <br /><br />
-      <span>[ Stack: NextJS SPA / React & Typescript ]</span>
+      <span>[ Stack: NextJS / React & Typescript ]</span>
     </>
   );
 };

@@ -3,8 +3,8 @@ import styles from './FindMe.module.css';
 
 export const FindMe = () => {
   return (
-    <div id="FindMe" className={clsx('container', styles.findMe)}>
-      <h3>
+    <section id="FindMe" aria-labelledby="find-me-heading" className={clsx('container', styles.findMe)}>
+      <h3 id="find-me-heading">
         <img className="icon" src="/assets/icons/letter.png" alt="" width="50" height="50" />
         How to Find Me
       </h3>
@@ -12,7 +12,7 @@ export const FindMe = () => {
       <div className={styles.findMe__content}>
         <img
           className={styles.findMe__profilePicture}
-          alt="Leo selfie, smiling next to a watefall, surrounded by rocks, flowers and a clean sky"
+          alt="Leo selfie, smiling next to a waterfall, surrounded by rocks, flowers and a clear sky"
           src="/assets/images/ProfilePicture.jpg"
           loading="lazy"
           width="180"
@@ -25,7 +25,7 @@ export const FindMe = () => {
           <br /><br />
   
           My email is <span className={styles.findMe__highlight}>leonardo.giroto@gmail.com</span> &<br />
-          you can also find me in&nbsp;
+          you can also find me on&nbsp;
           <a
             className={styles.findMe__highlight}
             href="https://www.linkedin.com/in/leonardo-giroto/"
@@ -39,6 +39,6 @@ export const FindMe = () => {
           I promise I won&apos;t jinx you! 
         </p>
       </div>
-    </div>
+    </section>
   );
 };
