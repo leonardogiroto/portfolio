@@ -11,7 +11,7 @@ export const Lore = () => {
       <div className={clsx('container', styles.lore__wrapper)}>
         <h2 id="lore-heading" className={clsx('sectionTitle', styles.lore__title)}>
           <span className="sectionTitle__text">
-            Lore{' '}
+            Lore<span className="visuallyHidden">,</span>{' '}
             <span className="sectionTitle__label">Professional Experience</span>
           </span>
         </h2>

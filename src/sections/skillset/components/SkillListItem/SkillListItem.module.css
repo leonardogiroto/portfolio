@@ -6,3 +6,25 @@
 li:not(.skills__listItem--selected) .skills__listItemSelectedIcon {
   display: none;
 }
+
+/* Forced colors (Windows High Contrast): the black idle icons vanish on dark
+   themes and the glow that marks the selected skill is removed. Show the
+   colored icon on every tab, outline the tabs, and mark the selected one with
+   a thick border in the theme's highlight color. */
+@media (forced-colors: active) {
+  li:not(.skills__listItem--selected) .skills__listItemSelectedIcon {
+    display: inline;
+  }
+
+  .skills__listItemIdleIcon {
+    display: none;
+  }
+
+  .skills__listItemTab[role="tab"] {
+    border: 1px solid ButtonText;
+  }
+
+  .skills__listItem--selected > .skills__listItemTab[role="tab"] {
+    border: 4px solid Highlight;
+  }
+}

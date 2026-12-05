@@ -25,6 +25,7 @@ export const SkillListItem = (props: SkillListItemProps) => {
       <button
         type="button"
         role="tab"
+        className={styles.skills__listItemTab}
         id={skillTabId(title)}
         aria-selected={isSelected}
         aria-controls={skillPanelId(title)}

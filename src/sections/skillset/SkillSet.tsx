@@ -64,7 +64,7 @@ export const SkillSet = () => {
     <section id="SkillSet" aria-labelledby="skillset-heading" className={clsx("container", styles.skills)}>
       <h2 id="skillset-heading" className="sectionTitle">
         <span className="sectionTitle__text">
-          Character Skillset{' '}
+          Character Skillset<span className="visuallyHidden">,</span>{' '}
           <span className="sectionTitle__label">Skills</span>
         </span>
       </h2>

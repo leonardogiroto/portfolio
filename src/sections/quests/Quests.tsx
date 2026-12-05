@@ -111,7 +111,7 @@ export const Quests = () => {
     <section id="Quests" aria-labelledby="quests-heading" className={clsx("container", styles.quests)}>
       <h2 id="quests-heading" className="sectionTitle">
         <span className="sectionTitle__text">
-          Quests{' '}
+          Quests<span className="visuallyHidden">,</span>{' '}
           <span className="sectionTitle__label">Projects</span>
         </span>
       </h2>
