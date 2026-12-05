@@ -1,8 +1,32 @@
 
 import styles from './Introduction.module.css';
 import clsx from 'clsx';
+import { preload } from 'react-dom';
+import mage1xAvif from '@/assets/images/mage-400.avif';
+import mage2xAvif from '@/assets/images/mage-800.avif';
+import mage3xAvif from '@/assets/images/mage-1200.avif';
+import mage1xWebp from '@/assets/images/mage-400.webp';
+import mage2xWebp from '@/assets/images/mage-800.webp';
+import mage3xWebp from '@/assets/images/mage-1200.webp';
+
+// The illustration is always shown at 283x400 CSS pixels, so each format comes
+// in 1x, 2x and 3x versions for the screen's pixel density. They're generated
+// from the artist's original and imported here, so their URLs get a content
+// hash and are cached for good. AVIF is the smallest; WebP is the fallback.
+const avifSrcSet = `${mage1xAvif.src} 1x, ${mage2xAvif.src} 2x, ${mage3xAvif.src} 3x`;
+const webpSrcSet = `${mage1xWebp.src} 1x, ${mage2xWebp.src} 2x, ${mage3xWebp.src} 3x`;
 
 export const Introduction = () => {
+  // Largest Contentful Paint element: start downloading it from the <head>.
+  // React only does this by itself for images outside a <picture>. Browsers
+  // without AVIF skip this preload and use the WebP from the <picture>.
+  preload(mage1xAvif.src, {
+    as: 'image',
+    type: 'image/avif',
+    imageSrcSet: avifSrcSet,
+    fetchPriority: 'high',
+  });
+
   return (
     <section id="Introduction" aria-labelledby="introduction-heading" className={styles.introduction}>
       <div className={clsx(styles.introduction__scrollBorder, styles.introduction__topScroll)} />
@@ -21,15 +45,19 @@ export const Introduction = () => {
           <p>But there is one foe he cannot stand: the status quo. So he keeps seeking new adventures, be it new projects, learning new skills or going faraway places. Once he sets his mind on something, he sees it through to the end; some would say stubborn, others persistent... Maybe both?</p>
         </div>
 
-        <img
-          className={styles.introduction__image}
-          // Largest Contentful Paint element: fetch it ahead of other images.
-          fetchPriority="high"
-          alt="Illustration of Leo as a mage in a blue robe and red cape, holding a spellbook and casting a spell, with a white cat familiar beside him."
-          src="/assets/images/ColoredCharacterWithGlasses.png"
-          height="400"
-          width="283"
-        />
+        <picture className={styles.introduction__picture}>
+          <source type="image/avif" srcSet={avifSrcSet} />
+          <img
+            className={styles.introduction__image}
+            // Largest Contentful Paint element: fetch it ahead of other images.
+            fetchPriority="high"
+            alt="Illustration of Leo as a mage in a blue robe and red cape, holding a spellbook and casting a spell, with a white cat familiar beside him."
+            src={mage1xWebp.src}
+            srcSet={webpSrcSet}
+            height="400"
+            width="283"
+          />
+        </picture>
       </div>
 
       <div className={clsx(styles.introduction__scrollBorder, styles.introduction__bottomScroll)} />

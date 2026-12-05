@@ -51,6 +51,12 @@
   margin-top: 1lh;
 }
 
+/* <picture> only picks the image file: no box of its own, so the <img> stays
+   the grid item. */
+.introduction__picture {
+  display: contents;
+}
+
 .introduction__image {
   grid-area: image;
   justify-self: center;

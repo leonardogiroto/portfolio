@@ -16,7 +16,7 @@ const dataUrl = (path: string) => `data:image/png;base64,${read(path).toString('
 const cinzel = read('src/assets/fonts/CinzelDecorative-Bold.ttf');
 const roboto = read('src/assets/fonts/RobotoCondensed-Regular.ttf');
 const robotoBold = read('src/assets/fonts/RobotoCondensed-Bold.ttf');
-const character = dataUrl('public/assets/images/ColoredCharacterWithGlasses.png');
+const character = dataUrl('src/assets/images/mage-og.png');
 const scrollBorder = dataUrl('public/assets/images/ScrollBorder.png');
 const divider = dataUrl('public/assets/images/TopDivider.png');
 
