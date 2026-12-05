@@ -9,7 +9,7 @@ export const SkillSetComplementary = () => {
         <li>Requirements Engineering</li>
         <li>Tech Lead Engineer</li>
         <li>Agile & Scrum</li>
-        <li>Technical Writing</li>
+        <li>RFCs & Tech Design Docs</li>
         <li>Mentoring</li>
         <li>Observability</li>
       </ul>

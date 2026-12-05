@@ -73,6 +73,101 @@ export const SkillSet = () => {
 
       <div className="divider" />
 
+      <SkillSetRole id="skills-frontend-heading" title="Primary Role: Frontend Engineer">
+        These skills are where our hero excels<br />and has focused his efforts over the years.
+      </SkillSetRole>
+
+      <div className={styles.skills__selection}>
+        <div>
+          <ul
+            role="tablist"
+            aria-labelledby="skills-frontend-heading"
+            className={styles.skills__list}
+            onKeyDown={onSkillTabsKeyDown}
+          >
+            <SkillListItem
+              isSelected={selectedFrontendSkill === FRONTEND_SKILLS.INTERFACE_BUILD}
+              title="Building Interfaces"
+              iconSrc="/assets/icons/diamond"
+              onSkillClick={() => setSelectedFrontendSkill(FRONTEND_SKILLS.INTERFACE_BUILD)}
+            />
+
+            <SkillListItem
+              isSelected={selectedFrontendSkill === FRONTEND_SKILLS.MOBILE_APPS}
+              title="Mobile Apps"
+              iconSrc="/assets/icons/dialog"
+              onSkillClick={() => setSelectedFrontendSkill(FRONTEND_SKILLS.MOBILE_APPS)}
+            />
+
+            <SkillListItem
+              isSelected={selectedFrontendSkill === FRONTEND_SKILLS.DESIGN_SYSTEM}
+              title="Design Systems"
+              iconSrc="/assets/icons/book"
+              onSkillClick={() => setSelectedFrontendSkill(FRONTEND_SKILLS.DESIGN_SYSTEM)}
+            />
+
+            <SkillListItem
+              isSelected={selectedFrontendSkill === FRONTEND_SKILLS.WEB_PERFORMANCE}
+              title="Web Performance & SEO"
+              iconSrc="/assets/icons/core"
+              onSkillClick={() => setSelectedFrontendSkill(FRONTEND_SKILLS.WEB_PERFORMANCE)}
+            />
+          </ul>
+
+          <SkillSetDotsList
+            keyBase="Frontend"
+            items={[FRONTEND_SKILLS.INTERFACE_BUILD, FRONTEND_SKILLS.MOBILE_APPS, FRONTEND_SKILLS.DESIGN_SYSTEM, FRONTEND_SKILLS.WEB_PERFORMANCE]}
+            selected={selectedFrontendSkill}
+          />
+        </div>
+
+        <p className={styles.skills_descriptionHint} aria-hidden>
+          hey! listen! click the icons to read details on skills.
+        </p>
+
+        <div id="Frontend_Skill" className={styles.skills_description}>
+          <SkillDescription
+            isSelected={selectedFrontendSkill !== FRONTEND_SKILLS.INTERFACE_BUILD}
+            iconSrc="/assets/icons/diamond.png"
+            title="Building Interfaces"
+          >
+            <p>Creates interfaces with great user experiences, to achieve business goals and impress users.</p>
+            <p>Builds scalable web apps with React, Next.js and TypeScript, on top of solid accessibility foundations (also knows Angular).</p>
+            <p>Manages state with TanStack Query, Zustand and React Hook Form; tests with Jest, React Testing Library and Cypress.</p>
+          </SkillDescription>
+
+          <SkillDescription
+            isSelected={selectedFrontendSkill !== FRONTEND_SKILLS.MOBILE_APPS}
+            iconSrc="/assets/icons/dialog.png"
+            title="Mobile Apps"
+          >
+            <p>Builds robust cross-platform iOS and Android apps with React Native and Expo, from custom in-app messaging to secure Keycloak authentication.</p>
+            <p>Delivers native integrations, such as health data from continuous monitoring devices, with strict reliability.</p>
+          </SkillDescription>
+
+          <SkillDescription
+            isSelected={selectedFrontendSkill !== FRONTEND_SKILLS.DESIGN_SYSTEM}
+            iconSrc="/assets/icons/book.png"
+            title="Design Systems"
+          >
+            <p>Uses Design Systems to build accessible<br />and consistent interfaces more efficiently.</p>
+            <p>Creates Design Systems from scratch enhancing company-wide productivity and delivery quality, while giving AI tools a consistent foundation to build on.</p>
+            <p>Builds them with design tokens in Style Dictionary and documentation in Storybook.</p>
+          </SkillDescription>
+
+          <SkillDescription
+            isSelected={selectedFrontendSkill !== FRONTEND_SKILLS.WEB_PERFORMANCE}
+            iconSrc="/assets/icons/core.png"
+            title="Web Performance & SEO"
+          >
+            <p>Builds performant Frontends with solid SEO and Web Vitals, ready to be found by search engines and AI assistants alike.</p>
+            <p>Investigates bottlenecks and enhances the performance of web applications, providing better UX and lead conversion.</p>
+          </SkillDescription>
+        </div>
+      </div>
+
+      <div className="divider" />
+
       <SkillSetRole id="skills-ai-heading" title="Specialization: AI-First Engineer">
         In his recent quests at Able, AI stopped being a side quest<br />and became how our hero works.
       </SkillSetRole>
@@ -158,99 +253,6 @@ export const SkillSet = () => {
             title="Skills & Sub Agents"
           >
             <p>Builds reusable Skills and Sub Agents that teams across the company share and use in their projects, helping teams move from ad-hoc prompting to repeatable AI-assisted workflows.</p>
-          </SkillDescription>
-        </div>
-      </div>
-
-      <div className="divider" />
-
-      <SkillSetRole id="skills-frontend-heading" title="Primary Role: Frontend Engineer">
-        These skills are where our hero excels<br />and has focused his efforts over the years.
-      </SkillSetRole>
-
-      <div className={styles.skills__selection}>
-        <div>
-          <ul
-            role="tablist"
-            aria-labelledby="skills-frontend-heading"
-            className={styles.skills__list}
-            onKeyDown={onSkillTabsKeyDown}
-          >
-            <SkillListItem
-              isSelected={selectedFrontendSkill === FRONTEND_SKILLS.INTERFACE_BUILD}
-              title="Building Interfaces"
-              iconSrc="/assets/icons/diamond"
-              onSkillClick={() => setSelectedFrontendSkill(FRONTEND_SKILLS.INTERFACE_BUILD)}
-            />
-
-            <SkillListItem
-              isSelected={selectedFrontendSkill === FRONTEND_SKILLS.MOBILE_APPS}
-              title="Mobile Apps"
-              iconSrc="/assets/icons/dialog"
-              onSkillClick={() => setSelectedFrontendSkill(FRONTEND_SKILLS.MOBILE_APPS)}
-            />
-
-            <SkillListItem
-              isSelected={selectedFrontendSkill === FRONTEND_SKILLS.DESIGN_SYSTEM}
-              title="Design Systems"
-              iconSrc="/assets/icons/book"
-              onSkillClick={() => setSelectedFrontendSkill(FRONTEND_SKILLS.DESIGN_SYSTEM)}
-            />
-
-            <SkillListItem
-              isSelected={selectedFrontendSkill === FRONTEND_SKILLS.WEB_PERFORMANCE}
-              title="Web Performance & SEO"
-              iconSrc="/assets/icons/core"
-              onSkillClick={() => setSelectedFrontendSkill(FRONTEND_SKILLS.WEB_PERFORMANCE)}
-            />
-          </ul>
-
-          <SkillSetDotsList
-            keyBase="Frontend"
-            items={[FRONTEND_SKILLS.INTERFACE_BUILD, FRONTEND_SKILLS.MOBILE_APPS, FRONTEND_SKILLS.DESIGN_SYSTEM, FRONTEND_SKILLS.WEB_PERFORMANCE]}
-            selected={selectedFrontendSkill}
-          />
-        </div>
-
-        <p className={styles.skills_descriptionHint} aria-hidden>
-          hey! listen! click the icons to read details on skills.
-        </p>
-
-        <div id="Frontend_Skill" className={styles.skills_description}>
-          <SkillDescription
-            isSelected={selectedFrontendSkill !== FRONTEND_SKILLS.INTERFACE_BUILD}
-            iconSrc="/assets/icons/diamond.png"
-            title="Building Interfaces"
-          >
-            <p>Creates interfaces with great user experiences, to achieve business goals and impress final users.</p>
-            <p>Builds scalable web applications with React, Next.js and TypeScript, on top of solid accessibility foundations (and also has experience with Angular).</p>
-          </SkillDescription>
-
-          <SkillDescription
-            isSelected={selectedFrontendSkill !== FRONTEND_SKILLS.MOBILE_APPS}
-            iconSrc="/assets/icons/dialog.png"
-            title="Mobile Apps"
-          >
-            <p>Builds robust cross-platform iOS and Android apps with React Native and Expo, from custom in-app messaging to secure Keycloak authentication.</p>
-            <p>Delivers native integrations, such as health data from continuous monitoring devices, with strict reliability.</p>
-          </SkillDescription>
-
-          <SkillDescription
-            isSelected={selectedFrontendSkill !== FRONTEND_SKILLS.DESIGN_SYSTEM}
-            iconSrc="/assets/icons/book.png"
-            title="Design Systems"
-          >
-            <p>Uses Design Systems to build accessible<br />and consistent interfaces more efficiently.</p>
-            <p>Creates Design Systems from scratch enhancing company-wide productivity and delivery quality, while giving AI tools a consistent foundation to build on.</p>
-          </SkillDescription>
-
-          <SkillDescription
-            isSelected={selectedFrontendSkill !== FRONTEND_SKILLS.WEB_PERFORMANCE}
-            iconSrc="/assets/icons/core.png"
-            title="Web Performance & SEO"
-          >
-            <p>Builds performant Frontends with solid SEO and Web Vitals, ready to be found by search engines and AI assistants alike.</p>
-            <p>Investigates bottlenecks and enhances the performance of web applications, providing better UX and lead conversion.</p>
           </SkillDescription>
         </div>
       </div>

@@ -40,23 +40,24 @@ enum QUESTS {
   YOUBURGER = 'YouBurger (2015)',
 };
 
-const QUESTS_MAP = {
-  [QUESTS.PORTFOLIO]: <PortfolioQuest />,
-  [QUESTS.GO_TO_MARKET]: <GoToMarketQuest />,
-  [QUESTS.AI_KNOWLEDGE_BASE]: <AIKnowledgeBaseQuest />,
-  [QUESTS.DIGITAL_HEALTH_APP]: <DigitalHealthAppQuest />,
-  [QUESTS.HAVEN]: <HavenQuest />,
-  [QUESTS.CARING_MODERNIZATION]: <CaringModernizationQuest />,
-  [QUESTS.MICROFRONTENDS]: <MicrofrontendsQuest />,
-  [QUESTS.COPAN_PLATFORM]: <CopanPlatformQuest />,
-  [QUESTS.INTERVIEW_REVAMP]: <InterviewRevampQuest />,
-  [QUESTS.LOFT_MARKETPLACE]: <LoftMarketplaceQuest />,
-  [QUESTS.PROSEEK]: <ProseekQuest />,
-  [QUESTS.LSWORKS]: <LSWorksQuest />,
-  [QUESTS.ENDOVIEW]: <EndoviewQuest />,
-  [QUESTS.QUALICORP]: <QualicorpQuest />,
-  [QUESTS.CLUBPET]: <ClubPetQuest />,
-  [QUESTS.YOUBURGER]: <YouBurgerQuest />,
+// Each quest with the role our hero had in it, as listed in the Lore.
+const QUESTS_MAP: Record<QUESTS, { role: string; content: React.ReactNode }> = {
+  [QUESTS.PORTFOLIO]: { role: 'Personal Project', content: <PortfolioQuest /> },
+  [QUESTS.GO_TO_MARKET]: { role: 'Staff Software Engineer - Tech Lead', content: <GoToMarketQuest /> },
+  [QUESTS.AI_KNOWLEDGE_BASE]: { role: 'Staff Software Engineer - Tech Lead', content: <AIKnowledgeBaseQuest /> },
+  [QUESTS.DIGITAL_HEALTH_APP]: { role: 'Staff Software Engineer - Tech Lead', content: <DigitalHealthAppQuest /> },
+  [QUESTS.HAVEN]: { role: 'Staff Software Engineer - Tech Lead', content: <HavenQuest /> },
+  [QUESTS.CARING_MODERNIZATION]: { role: 'Senior Software Engineer II', content: <CaringModernizationQuest /> },
+  [QUESTS.MICROFRONTENDS]: { role: 'Staff Software Engineer', content: <MicrofrontendsQuest /> },
+  [QUESTS.COPAN_PLATFORM]: { role: 'Staff Software Engineer', content: <CopanPlatformQuest /> },
+  [QUESTS.INTERVIEW_REVAMP]: { role: 'Senior Software Engineer', content: <InterviewRevampQuest /> },
+  [QUESTS.LOFT_MARKETPLACE]: { role: 'Senior Software Engineer', content: <LoftMarketplaceQuest /> },
+  [QUESTS.PROSEEK]: { role: 'Senior Full Stack Engineer', content: <ProseekQuest /> },
+  [QUESTS.LSWORKS]: { role: 'Full Stack Engineer', content: <LSWorksQuest /> },
+  [QUESTS.ENDOVIEW]: { role: 'Full Stack Engineer', content: <EndoviewQuest /> },
+  [QUESTS.QUALICORP]: { role: 'Full Stack Engineer', content: <QualicorpQuest /> },
+  [QUESTS.CLUBPET]: { role: 'Full Stack Engineer', content: <ClubPetQuest /> },
+  [QUESTS.YOUBURGER]: { role: 'Software Engineer Intern', content: <YouBurgerQuest /> },
 };
 
 type QuestScrollProps = {
@@ -193,8 +194,13 @@ export const Quests = () => {
               <Dialog.Title ref={titleRef} tabIndex={-1} className={styles.quests__dialogTitle}>
                 {selectedQuest}
               </Dialog.Title>
+              {selectedQuest !== undefined && (
+                <p className={styles.quests__dialogRole}>
+                  Role: {QUESTS_MAP[selectedQuest].role}
+                </p>
+              )}
               <div className={styles.quests__dialogDescription}>
-                {QUESTS_MAP[selectedQuest as QUESTS]}
+                {selectedQuest !== undefined && QUESTS_MAP[selectedQuest].content}
               </div>
 
               <Dialog.Close asChild>
@@ -215,9 +221,10 @@ export const Quests = () => {
       {/* Dialog content only renders when a scroll is opened, so keep every
           quest in the HTML too: crawlers and AI assistants can read them. */}
       <div hidden>
-        {Object.entries(QUESTS_MAP).map(([title, content]) => (
+        {Object.entries(QUESTS_MAP).map(([title, { role, content }]) => (
           <article key={title}>
             <h3>{title}</h3>
+            <p>Role: {role}</p>
             <div>{content}</div>
           </article>
         ))}
