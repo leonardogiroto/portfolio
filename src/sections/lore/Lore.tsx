@@ -27,7 +27,7 @@ export const Lore = () => {
             <LoreExperience title="Able - Consultancy">
               <h4><strong>Staff Software Engineer - Tech Lead</strong>  |  Jun 2025 - Dec 2026</h4>
               <p>
-                Mobile initiative for a global pharmaceutical company. Leading (hands-on) the cross-platform iOS and Android app of a digital health platform, owning technical direction, delivery and people management.<br />
+                Mobile initiative for a global pharmaceutical company. Leading (hands-on) the cross-platform iOS and Android app and the Next.js coach portal of a digital health platform, owning technical direction, delivery and people management.<br />
                 Delivering native health data integrations, including continuous monitoring devices, with strict quality standards, production observability and AI-assisted workflows.
               </p>
 
@@ -43,7 +43,7 @@ export const Lore = () => {
 
               <h4><strong>Senior Software Engineer II</strong>  |  Jun 2023 - Dec 2024</h4>
               <p>
-                Legacy systems modernization for Caring.com, a US senior care marketplace. Rebuilt the Reviews product, one of its core business areas, on a modern stack, then moved to the Platform team to migrate production data with no downtime or data loss.
+                Legacy systems modernization for Caring.com, a US senior care marketplace. Rebuilt the core Reviews and CRM products on a modern stack, then moved to the Platform team to migrate production data with no downtime or data loss.
               </p>
             </LoreExperience>
 
@@ -52,8 +52,8 @@ export const Lore = () => {
             <LoreExperience title="Loft - Real Estate Startup">
               <h4><strong>Staff Software Engineer</strong>  |  Sep 2022 - Jun 2023</h4>
               <p>
-                Platform team focusing on scaling Frontend solutions for the Loft Group. Creating a new platform to scale our Design System for multiple brands and technologies. Leading the team in improving our Design System, focusing on productivity, UX and accessibility.<br />
-                Maintaining the Frontend monorepo widely used within the Loft company and working on making it available for the Loft Group. Working in the development of micro frontends solutions to improve productivity for developers across the group.
+                Platform team owning frontend architecture and platform direction for the Loft Group (Loft and acquired companies). Creating a new platform to scale our Design System for multiple brands and technologies. Leading the team in improving our Design System, focusing on productivity, UX and accessibility.<br />
+                Maintaining the Frontend monorepo widely used within the Loft company, cutting CI runs from 30+ to under 10 minutes, and working on making it available for the Loft Group. Working in the development of micro frontends solutions to improve productivity for developers across the group.
               </p>
 
               <h4><strong>Senior Software Engineer</strong>  |  Apr 2021 - Sep 2022</h4>
@@ -63,7 +63,7 @@ export const Lore = () => {
 
               <h4><strong>Software Engineer</strong>  |  Apr 2020 - Mar 2021</h4>
               <p>
-                Platform team focused on frontend scalability. Improving our Design System and developing tools and content to improve teams&apos; observability, productivity and web performance.
+                Platform team focused on frontend scalability. Improving our Design System and building its quality pipeline (component, accessibility (axe) and visual regression tests), and developing tools (Node.js CLIs, generators, Lighthouse reports) to improve teams&apos; observability, productivity and web performance.
               </p>
 
               <h4><strong>D&I Committee</strong> - Pride at Loft Leadership</h4>

@@ -318,7 +318,7 @@ export const SkillSet = () => {
             title="APIs & Services"
           >
             <p>Builds APIs and services with Node.js and NestJS, including services that integrate LLMs and expose tools for AI agents.</p>
-            <p>Creates scalable APIs, proposing solutions based on the requirements (Authentication, BFFs, Gateways, etc.).</p>
+            <p>Creates scalable REST and GraphQL APIs, proposing solutions based on the requirements (Authentication, BFFs, Gateways, etc.).</p>
           </SkillDescription>
 
           <SkillDescription
